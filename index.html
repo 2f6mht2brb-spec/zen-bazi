@@ -627,6 +627,14 @@ button,.bz-chip,[data-act]{transition:transform .12s ease,filter .12s ease}butto
 .lp-duo .lp-moon{position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8dc,#f5d77a 55%,rgba(245,215,122,0) 72%);opacity:.55;animation:xjGw 5s ease-in-out infinite}
 .lp-duo .xj-duo{position:relative}.lp-duo .xj-m .xj-fl{animation-delay:-2.3s}
 .lp-duo .lp-say{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#f1d79a;white-space:nowrap;text-shadow:0 0 10px rgba(245,215,122,.5)}
+
+/* sub-tabs: one clean scrolling row */
+#bz-sub .bz-fseg{display:flex!important;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px!important;margin:0 0 10px!important;background:none!important;border:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+#bz-sub .bz-fseg::-webkit-scrollbar{display:none}
+#bz-sub .bz-fseg button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:8px 15px!important;border-radius:999px;border:1px solid rgba(232,196,120,.28);background:rgba(255,255,255,.04);font-size:14px!important;white-space:nowrap;scroll-snap-align:center;min-height:38px}
+#bz-sub .bz-fseg button:first-child{margin-left:8px}#bz-sub .bz-fseg button:last-child{margin-right:18px}
+#bz-sub .bz-fseg button i{display:inline;font-size:12px}
+#bz-sub .bz-fseg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1030;border-color:transparent;box-shadow:0 0 14px rgba(245,215,122,.35)}
 </style>
 </head>
 <body>
@@ -2488,8 +2496,17 @@ const ZEN_F = (function () {
       return tags.length ? { tags } : null; });
     return { kind: '父母', fel, mel, flb, mlb, fst, mst, yz, mz, score: Math.max(20, Math.min(95, Math.round(sc))), years: ys };
   }
-  const REL = { 子女: ['儿子', '女儿'], 父母: ['父亲', '母亲'] };
-  return { kids, parents, REL };
+  function sibs(E, ch, B, from, to) {
+    const el = E.elOf(ch.dm), lb = ch.label(el), bst = stars(E, ch, ['比肩']), jst = stars(E, ch, ['劫财']), mz = ch.P.m[1], dz = ch.P.d[1], mlb = ch.label(E.elOf(mz));
+    let sc = 60 + LB[lb] + Math.min(bst.length + jst.length, 3) * 2 + LB[mlb] / 2;
+    if (E.chong(mz, dz)) sc -= 6; if (E.LIUHE[mz] === dz) sc += 4;
+    const ys = years(E, ch, B, from, to, gz => { const g = E.tenGod(ch.dm, gz[0]), tags = [];
+      if (g === '比肩' || g === '劫财') tags.push(['比劫到 · 手足相聚', 'good']); if (E.LIUHE[gz[1]] === mz) tags.push(['合兄弟宫 · 手足和', 'good']); if (E.chong(gz[1], mz)) tags.push(['冲兄弟宫 · 多关心手足', 'bad']);
+      return tags.length ? { tags } : null; });
+    return { kind: '兄弟姐妹', el, lb, bst, jst, mz, dz, mlb, score: Math.max(20, Math.min(95, Math.round(sc))), years: ys };
+  }
+  const REL = { 子女: ['儿子', '女儿'], 父母: ['父亲', '母亲'], 兄弟姐妹: ['哥哥', '姐姐', '弟弟', '妹妹'] };
+  return { kids, parents, sibs, REL };
 })();
 if (typeof module !== 'undefined') module.exports = ZEN_F;
 
@@ -2678,6 +2695,10 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
     if (kind === 'parents') {
       const ss = pick(ch, ['年', '月'], ['天乙贵人', '天德贵人', '月德贵人', '国印', '太极贵人'])[0];
       return `《三命通会》说印是「我气之源」、如父母护我；年、月柱管早年与家庭。${ss ? `你的${ss.at.filter(a => a === '年' || a === '月').join('')}柱带${ss.n}，早年得家人庇护。` : ''}麻衣相法看父母宫（额头两角日月角），饱满明亮，主父母扶持。` + F.tail(ch, '印', 13);
+    }
+    if (kind === 'sibs') {
+      const ss = pick(ch, ['月'], ['天乙贵人', '天德贵人', '月德贵人', '太极贵人', '将星', '华盖'])[0];
+      return `《三命通会》以比肩、劫财为兄弟姐妹，以月柱为兄弟宫。${ss ? `你的月柱带${ss.n}，手足之中有人能当你的贵人。` : ''}麻衣相法以眉为兄弟宫，眉清秀、不压眼，手足和睦、互相扶持。` + F.tail(ch, '比', 7);
     }
     if (kind === 'ances') {
       const ss = pick(ch, ['年'], ['华盖', '天德贵人', '月德贵人', '天乙贵人', '空亡'])[0];
@@ -2872,7 +2893,7 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
   const FORT = [['day', '今日', '☼'], ['week', '本周', '☷'], ['month', '本月', '☾'], ['year', '今年', '✦']], FORTK = FORT.map(f => f[0]);
   const GROUPS = [
     ['fort', '☯\uFE0E', '运程', '今日·周·月·年', [['day', '今日', '☼'], ['week', '本周', '☷'], ['month', '本月', '☾'], ['year', '今年', '✦']]],
-    ['ming', '❖', '命盘', '本命·运势·亲缘', [['chart', '本命', '❖'], ['liunian', '流年', '☰'], ['dayun', '大运', '☵'], ['nine', '九运', '☲'], ['love', '配偶', '♡'], ['kids', '子女', '☺'], ['parents', '父母', '⌂'], ['ances', '祖先', '⛩\uFE0E'], ['other', '其他', '⋯']]],
+    ['ming', '❖', '命盘', '本命·运势·亲缘', [['chart', '本命', '❖'], ['liunian', '流年', '☰'], ['dayun', '大运', '☵'], ['nine', '九运', '☲'], ['love', '配偶', '♡'], ['kids', '子女', '☺'], ['parents', '父母', '⌂'], ['sibs', '兄弟姐妹', '⚇'], ['ances', '祖先', '⛩\uFE0E'], ['other', '其他', '⋯']]],
     ['qiu', '✧', '求事', '财运·事业·股票', [['wealth', '财运', '¥'], ['work', '事业', '⚒\uFE0E'], ['team', '人和', '⚇'], ['stock', '股票', '⇡'], ['lotto', '万字', '萬'], ['number', '好数', '#']]],
     ['tan', '✶', '探索', '生肖·星象·本心', [['zodiac', '生肖', '◎'], ['astro', '星象', '✶'], ['mbti', '本心', '◑'], ['life', '开运', '❀']]]];
   const GOF = k => (GROUPS.find(g => g[4].some(s => s[0] === k)) || GROUPS[0]);
@@ -2921,6 +2942,7 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
     love: ['月老 · 红线卷', '姻缘天定，经营在人', '执子之手，与子偕老。', '《诗经 · 邶风 · 击鼓》'],
     kids: ['子女 · 传家卷', '取意“养不教，父之过”', '教子一艺，胜于千金。', '民间谚语'],
     parents: ['父母 · 孝亲卷', '取意《孝经》', '身体发肤，受之父母。', '《孝经》'],
+    sibs: ['兄弟 · 手足卷', '取意《诗经》', '凡今之人，莫如兄弟。', '《诗经·常棣》'],
     ances: ['祖先 · 慎终卷', '取意《论语》', '慎终追远，民德归厚矣。', '《论语 · 学而》'],
     other: ['命盘 · 补遗卷', '十神 · 五行 · 体质 · 运程表', '观天之道，执天之行。', '《黄帝阴符经》'],
     lotto: ['万字 · 求签卷', '取意民间求字', '心诚则灵，量力而为。', '求字之道'],
@@ -3892,7 +3914,7 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
   }
   const FAMK = 'zen-fam-v1', famLoad = () => { try { return JSON.parse(localStorage.getItem(FAMK) || '{}') || {}; } catch (e) { return {}; } }, famSave = v => { try { localStorage.setItem(FAMK, JSON.stringify(v)); } catch (e) { } };
   function vFam(kind) {
-    const ch = S.ch, ty = S.B.syOf(TODAY), K = kind === 'kids', F = K ? ZEN_F.kids(E, ch, S.B, ty, ty + 20) : ZEN_F.parents(E, ch, S.B, ty, ty + 12);
+    const ch = S.ch, ty = S.B.syOf(TODAY), K = kind === 'kids', SB = kind === 'sibs', F = K ? ZEN_F.kids(E, ch, S.B, ty, ty + 20) : SB ? ZEN_F.sibs(E, ch, S.B, ty, ty + 12) : ZEN_F.parents(E, ch, S.B, ty, ty + 12);
     const lbT = l => l === '平' ? '中性' : l + '神', good = l => l === '用' || l === '喜';
     const starList = st => st.length ? st.map(s => `${s.pos} ${gzc(s.gz)}（${s.tg}）`).join('、') : '原局不显';
     let lines, cards = '';
@@ -3901,19 +3923,24 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
       lines = [`<p>子女星属${gzc(F.el)}，是你的${lbT(F.lb)}。${sLine}</p>`];
       cards += card('fk-star', '子女星', `<dl class="bz-kv"><dt>子女星</dt><dd>${F.male ? '男命以官杀为子女星' : '女命以食伤为子女星'}，五行属${gzc(F.el)}（${lbT(F.lb)}）</dd><dt>原局出现</dt><dd>${starList(F.st)}</dd><dt>解读</dt><dd>${!F.st.length ? '原局子女星不显，子女缘要靠后天经营，或来得较晚。' : F.st.length >= 3 ? '子女星多，孩子缘旺，家里热闹。' : '子女星适中，缘分平顺。'}${F.st.some(s => s.tou) ? '子女星透出天干，孩子的事比较受关注。' : ''}</dd></dl>`);
       cards += card('fk-palace', '子女宫 · 时柱', F.palace ? `<dl class="bz-kv"><dt>时柱</dt><dd>${gzc(F.palace.gz)}（天干${F.palace.tg}，地支为${lbT(F.palace.lb)}）</dd><dt>晚年</dt><dd>${good(F.palace.lb) ? '时柱是喜用，晚年得子女照顾，越老越安稳。' : F.palace.lb === '忌' ? '时柱为忌，晚年宜自己存好养老钱，不全靠子女。' : '晚年平稳，和子女保持往来就好。'}</dd>${E.chong(F.palace.gz[1], ch.P.d[1]) ? '<dt>留意</dt><dd>时支冲日支：和孩子想法差距大，多聆听、少说教。</dd>' : ''}</dl>` : '<p class="bz-muted">没有出生时辰，看不到子女宫。补填时辰会更准。</p>');
+    } else if (SB) {
+      const n = F.bst.length + F.jst.length;
+      lines = [`<p>兄弟星（比劫）属${gzc(F.el)}，是你的${lbT(F.lb)}。${good(F.lb) ? '兄弟姐妹是你的助力，手足同心，遇事有人一起扛。' : F.lb === '忌' ? '手足之间容易比较、争资源；亲兄弟明算账，感情反而更长久。' : '手足缘平稳，常联络、多分享，就会越来越亲。'}</p>`];
+      cards += card('fs-star', '兄弟星', `<dl class="bz-kv"><dt>兄弟星</dt><dd>比肩、劫财为兄弟姐妹，五行属${gzc(F.el)}（${lbT(F.lb)}）</dd><dt>原局出现</dt><dd>${starList(F.bst.concat(F.jst))}</dd><dt>解读</dt><dd>${!n ? '原局比劫不显：可能是独生，或和手足相处时间较少；好朋友会像家人一样补上这份缘。' : n >= 3 ? '比劫多：兄弟姐妹或朋友多，重情义、讲义气；钱财上分清楚，感情更稳。' : '比劫适中：手足缘平顺，彼此有照应。'}${F.jst.length ? '有劫财：和手足合伙或借钱时，写清楚、量力而为，就不伤感情。' : ''}</dd></dl>`);
+      cards += card('fs-palace', '兄弟宫 · 月柱', `<dl class="bz-kv"><dt>月柱</dt><dd>${gzc(ch.P.m)}（地支为${lbT(F.mlb)}）</dd><dt>手足</dt><dd>${good(F.mlb) ? '兄弟宫是喜用：手足能帮你，成长路上有人一起走。' : F.mlb === '忌' ? '兄弟宫为忌：小时候可能多比较、多摩擦，长大后各自精彩，反而更亲。' : '兄弟宫平和：手足关系平稳，有事互相支持。'}</dd>${E.chong(F.mz, F.dz) ? '<dt>留意</dt><dd>月支冲日支：成年后和手足各自发展、住得较远，节日多联络就好。</dd>' : E.LIUHE[F.mz] === F.dz ? '<dt>好兆</dt><dd>月日相合：手足感情好，成家后也常常往来。</dd>' : ''}</dl>`);
     } else {
       lines = [`<p>父亲星属${gzc(F.fel)}（${lbT(F.flb)}），母亲星属${gzc(F.mel)}（${lbT(F.mlb)}）。${good(F.flb) && good(F.mlb) ? '父母都是你的助力，家庭是你的后盾。' : good(F.flb) || good(F.mlb) ? `${good(F.flb) ? '父亲' : '母亲'}对你帮助较多，和另一位多沟通。` : '和父母观念差异较大，多体谅、多陪伴。'}</p>`];
       const one = (who, el, lb, st) => `<dt>${who}</dt><dd>星属${gzc(el)}（${lbT(lb)}）· ${starList(st)}<br>${good(lb) ? `${who}对你有帮助，常给你支持。` : lb === '忌' ? `和${who}观念有差异，说话多一分耐心。` : `和${who}关系平稳。`}${st.length ? '' : `原局${who}星不显，早年相处时间较少或缘分较淡，长大后可以多补。`}</dd>`;
       cards += card('fp-star', '父母星', `<dl class="bz-kv">${one('父亲', F.fel, F.flb, F.fst)}${one('母亲', F.mel, F.mlb, F.mst)}</dl><p class="bz-small">传统以偏财为父星、正印为母星。</p>`);
       cards += card('fp-palace', '父母宫 · 年柱与月柱', `<dl class="bz-kv"><dt>年柱</dt><dd>${gzc(ch.P.y)}：祖上与父母的根基</dd><dt>月柱</dt><dd>${gzc(ch.P.m)}：父母与成长环境</dd><dt>关系</dt><dd>${E.LIUHE[F.yz] === F.mz ? '年月相合：家庭和睦，父母感情好。' : E.chong(F.yz, F.mz) ? '年月相冲：早年家中变动多，或父母意见不合。' : '年月平和：家庭环境平稳。'}</dd></dl>`);
     }
-    cards += F.years.length ? card(K ? 'fk-years' : 'fp-years', K ? '子女相关年份' : '父母相关年份', `<div class="bz-fyrs">${F.years.slice(0, 10).map(x => `<button type="button" data-act="ln:${x.y}"><b>${x.y}</b><small>${gzc(x.gz)}</small>${x.tags.map(([t, c]) => `<i class="${c === 'good' ? 'bz-good' : 'bz-bad'}">${t}</i>`).join('')}</button>`).join('')}</div><p class="bz-small">点年份看那一年的流年运程。</p>`) : '';
-    const all = famLoad(), list = all[kind] || [], rel = ZEN_F.REL[K ? '子女' : '父母'];
-    const rows = list.map((m, i) => { const [y, mo, d] = m.date.split('-').map(Number), pc = E.makeChart({ gender: m.rel === rel[0] ? '男' : '女', y, m: mo, d, hour: m.sh === '' ? null : SHI[+m.sh][1], tz: ch.inp.tz });
+    cards += F.years.length ? card(K ? 'fk-years' : SB ? 'fs-years' : 'fp-years', K ? '子女相关年份' : SB ? '手足相关年份' : '父母相关年份', `<div class="bz-fyrs">${F.years.slice(0, 10).map(x => `<button type="button" data-act="ln:${x.y}"><b>${x.y}</b><small>${gzc(x.gz)}</small>${x.tags.map(([t, c]) => `<i class="${c === 'good' ? 'bz-good' : 'bz-bad'}">${t}</i>`).join('')}</button>`).join('')}</div><p class="bz-small">点年份看那一年的流年运程。</p>`) : '';
+    const all = famLoad(), list = all[kind] || [], rel = ZEN_F.REL[K ? '子女' : SB ? '兄弟姐妹' : '父母'];
+    const rows = list.map((m, i) => { const [y, mo, d] = m.date.split('-').map(Number), pc = E.makeChart({ gender: /哥|弟|儿|父/.test(m.rel) ? '男' : '女', y, m: mo, d, hour: m.sh === '' ? null : SHI[+m.sh][1], tz: ch.inp.tz });
       const a = ZEN_T.pair(ch, pc, E), b = ZEN_T.pair(pc, ch, E), sc = Math.round((a.score + b.score) / 2), lv = A.level(sc), it = a.items.concat(b.items).filter(x => x.tone !== 'mid').slice(0, 3);
       return `<div class="bz-stk"><div class="bz-stkh"><b>${esc(m.name || m.rel)}</b><span>${m.rel} · ${m.date} · ${gzc(pc.P.y)}年 ${gzc(pc.dm)}日主</span><button class="bz-stkx" data-act="fdelm:${kind}:${i}" aria-label="删除">✕</button></div><p><i class="${lvc(lv)}">亲缘 ${sc} 分 · ${lv}</i></p>${it.map(x => `<p class="bz-small"><b class="${x.tone === 'good' ? 'bz-good' : 'bz-bad'}">${x.tone === 'good' ? '✓' : '!'}</b> ${esc(x.t.replace(/工作环境/g, '相处').replace(/合作/g, '相处'))}</p>`).join('')}</div>`; }).join('');
-    cards += card(K ? 'fk-add' : 'fp-add', K ? '加入孩子 · 看亲子缘' : '加入父母 · 看亲缘', `<form id="bz-famform" data-kind="${kind}" class="bz-famf">${filePick('fam')}<input name="fn" maxlength="16" placeholder="称呼（可不填）"><select name="fr" aria-label="关系">${rel.map(r => `<option>${r}</option>`).join('')}</select><input type="date" name="fd" required min="1900-01-01" max="${TODAY}" aria-label="出生日期"><select name="fs" aria-label="出生时辰"><option value="">时辰不详</option>${SHI.map((s, i) => `<option value="${i}">${s[0]}</option>`).join('')}</select><button type="submit">加入</button></form>${rows || '<p class="bz-muted">还没有加入。资料只保存在这台设备里。</p>'}`);
-    return hero(K ? '子女缘' : '父母缘', F.score, A.level(F.score), `<h2>${K ? '子女 · 亲子缘' : '父母 · 孝亲缘'}</h2>`, lines.concat([`<p>${(() => { try { return ZEN_F.kbRel(S.ch, K ? 'kids' : 'parents', E, { male: F.male }); } catch (e) { return ''; } })()}</p>`])) + cards + '<p class="bz-muted">按八字子女星、父母星与宫位简化推算，仅供参考；亲情最终靠陪伴与沟通。</p>';
+    cards += card(K ? 'fk-add' : SB ? 'fs-add' : 'fp-add', K ? '加入孩子 · 看亲子缘' : SB ? '加入兄弟姐妹 · 看手足缘' : '加入父母 · 看亲缘', `<form id="bz-famform" data-kind="${kind}" class="bz-famf">${filePick('fam')}<input name="fn" maxlength="16" placeholder="称呼（可不填）"><select name="fr" aria-label="关系">${rel.map(r => `<option>${r}</option>`).join('')}</select><input type="date" name="fd" required min="1900-01-01" max="${TODAY}" aria-label="出生日期"><select name="fs" aria-label="出生时辰"><option value="">时辰不详</option>${SHI.map((s, i) => `<option value="${i}">${s[0]}</option>`).join('')}</select><button type="submit">加入</button></form>${rows || '<p class="bz-muted">还没有加入。资料只保存在这台设备里。</p>'}`);
+    return hero(K ? '子女缘' : SB ? '手足缘' : '父母缘', F.score, A.level(F.score), `<h2>${K ? '子女 · 亲子缘' : SB ? '兄弟姐妹 · 手足缘' : '父母 · 孝亲缘'}</h2>`, lines.concat([`<p>${(() => { try { return ZEN_F.kbRel(S.ch, kind, E, { male: F.male }); } catch (e) { return ''; } })()}</p>`])) + cards + `<p class="bz-muted">按八字${SB ? '比劫与兄弟宫' : '子女星、父母星与宫位'}简化推算，仅供参考；亲情最终靠陪伴与沟通。</p>`;
   }
   function vAnces() {
     const ch = S.ch, ty = S.B.syOf(TODAY), [yg, yz] = ch.P.y, mz = ch.P.m[1], dz = ch.P.d[1];
@@ -4486,13 +4513,14 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
     setH(app.querySelector('#bz-tabs'), GROUPS.map(([g, ic, n, cap]) => `<button class="bz-tab bz-gtab ${g === curG ? 'bz-on' : ''}" data-act="grp:${g}" role="tab" aria-selected="${g === curG}"><i>${ic}</i><span>${TX(n)}</span><small>${TX(cap)}</small></button>`).join(''));
     const showNav = ['day', 'week', 'month', 'year', 'zodiac', 'work', 'astro'].includes(S.tab);
     app.querySelector('#bz-nav').hidden = !showNav; app.querySelector('.bz-date').value = S.date;
-    const V = { ances: vAnces, kids: () => vFam('kids'), parents: () => vFam('parents'), other: vOther, lotto: vLotto, stock: vStock, wealth: vWealth, astro: vAstro, work: vWork, team: vTeam, zodiac: vZodiac, love: vLove, mbti: vMbti, number: vNumber, day: vDay, week: vWeek, month: vMonth, year: vYear, liunian: vLiunian, dayun: vDayun, chart: vChart, life: vLife, nine: vNine }[S.tab];
+    const V = { ances: vAnces, kids: () => vFam('kids'), parents: () => vFam('parents'), sibs: () => vFam('sibs'), other: vOther, lotto: vLotto, stock: vStock, wealth: vWealth, astro: vAstro, work: vWork, team: vTeam, zodiac: vZodiac, love: vLove, mbti: vMbti, number: vNumber, day: vDay, week: vWeek, month: vMonth, year: vYear, liunian: vLiunian, dayun: vDayun, chart: vChart, life: vLife, nine: vNine }[S.tab];
     let html; try { html = V(); } catch (e) { html = card('err', '出错了', `<p>这个日期超出了可推算范围，请换一个日期。</p><p class="bz-muted">${esc(e.message)}</p>`); }
     const G = GOF(S.tab);
     let sub = app.querySelector('#bz-sub'); if (!sub) { sub = document.createElement('div'); sub.id = 'bz-sub'; app.querySelector('#bz-nav').before(sub); }
     const curS = G[4].find(s => s[0] === S.tab) || G[4][0];
     if (G[0] !== 'fort') setH(sub, `<div class="bz-fseg" style="grid-template-columns:repeat(${G[4].length > 5 ? Math.ceil(G[4].length / 2) : G[4].length},1fr)" role="tablist" aria-label="${G[2]}">${G[4].map(([k, n, ic]) => `<button class="${S.tab === k ? 'on' : ''}" data-act="tab:${k}" role="tab" aria-selected="${S.tab === k}"><i>${ic}</i>${TX(n)}</button>`).join('')}</div>`);
     else setH(sub, `<label class="bz-subdd"><i aria-hidden="true">${curS[2]}</i><select id="bz-subsel" aria-label="${G[2]} · 选择页面">${G[4].map(([k, n, ic]) => `<option value="${k}" ${S.tab === k ? 'selected' : ''}>${TX(n).replace(/<[^>]+>/g, '')}</option>`).join('')}</select><span class="bz-subcar" aria-hidden="true">▾</span></label>`);
+    { const fs = sub.querySelector('.bz-fseg'), on = fs && fs.querySelector('button.on'); if (on) fs.scrollLeft = on.offsetLeft - fs.clientWidth / 2 + on.clientWidth / 2; }
     let guide = ''; try { if (!localStorage.getItem('zen-guide-v1')) guide = `<div class="bz-guide"><b>怎么看这一页？</b><ol><li>先看最上面的<b>分数</b>：今天/这段时间顺不顺</li><li>再看下面<b>两三张重点卡</b>：要做什么、留意什么</li><li>想深入，点最下面的<b>📜 更多锦囊</b></li></ol><button type="button" data-act="guideok">知道了</button></div>`; } catch (e) { }
     let vh = guide + html + scrollHead(S.tab);
     if (S.tab === 'day' && S.date !== TODAY) vh = vh.replace(/今日/g, '当日').replace(/今天/g, '当天');
