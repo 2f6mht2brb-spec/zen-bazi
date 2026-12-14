@@ -593,48 +593,51 @@ button,.bz-chip,[data-act]{transition:transform .12s ease,filter .12s ease}butto
 .bz-reveal .bz-rvn{font-size:11px;opacity:.7;letter-spacing:0}
 .lp-card .lp-d,.lp-vals span,.lp-band p{display:none!important}.lp-card{min-height:0!important}.lp-vals>div{text-align:center}
 
-/* ---- 仙子 & 仙君 companions ---- */
-.xj-duo{overflow:visible;display:block}
-.xj-duo .xj-fl{animation:xjFl 4.6s ease-in-out infinite}
-.xj-duo .xj-sh{animation:xjSh 4.6s ease-in-out infinite;transform-origin:100px 270px}
-.xj-duo .xj-hb{animation:xjSw 5.2s ease-in-out infinite;transform-origin:100px 70px}
-.xj-duo .xj-lk{animation:xjSw 3.8s ease-in-out infinite;transform-origin:70px 90px}.xj-duo .xj-lk2{transform-origin:130px 90px;animation-delay:-1.9s}
-.xj-duo .xj-rb{animation:xjRb 3.6s ease-in-out infinite;transform-origin:100px 160px}.xj-duo .xj-rb2{animation-delay:-1.8s}
-.xj-duo .xj-bl{animation:xjBl 4.4s infinite;transform-box:fill-box;transform-origin:center}
-.xj-duo .xj-ln{animation:xjLn 3.2s ease-in-out infinite;transform-origin:140px 205px}
-.xj-duo .xj-glow{animation:xjGw 2.4s ease-in-out infinite}
-.xj-duo .xj-bd{animation:xjLn 2.6s ease-in-out infinite;transform-origin:130px 32px}
-.xj-duo .xj-tl{animation:xjLn 3.4s ease-in-out infinite;transform-origin:100px 184px}
-.xj-duo .xj-fan{animation:xjFan 2.8s ease-in-out infinite;transform-origin:128px 184px}
-.xj-duo .xj-sp{animation:xjSp 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}
-@keyframes xjFl{50%{transform:translateY(-7px)}}
-@keyframes xjSh{50%{transform:scaleX(.85);opacity:.1}}
-@keyframes xjSw{50%{transform:rotate(2.5deg)}}
-@keyframes xjRb{0%,100%{transform:translateY(0) skewY(0)}50%{transform:translateY(6px) skewY(-4deg)}}
-@keyframes xjBl{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
-@keyframes xjLn{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes xjGw{50%{opacity:.45}}
-@keyframes xjFan{0%,100%{transform:rotate(0)}40%{transform:rotate(-14deg)}60%{transform:rotate(-10deg)}}
-@keyframes xjSp{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-@media (prefers-reduced-motion:reduce){.xj-duo *{animation:none!important}.xj-duo .xj-sp{opacity:.7}}
-.bz-buddy{position:relative;flex:0 0 auto;margin-left:2px;cursor:pointer}
-.bz-buddy .bz-bub{position:absolute;right:58px;top:-4px;white-space:nowrap;font-size:11.5px;padding:4px 9px;border-radius:12px 12px 2px 12px;background:rgba(255,248,230,.95);color:#5b3a12;box-shadow:0 3px 10px rgba(0,0,0,.3);animation:xjBub 6s ease-in-out infinite;pointer-events:none}
-@keyframes xjBub{0%,8%{opacity:0;transform:translateY(4px)}14%,78%{opacity:1;transform:none}86%,100%{opacity:0}}
-.bz-buddy.bz-hop .xj-duo{animation:xjHop .6s ease}
-@keyframes xjHop{30%{transform:translateY(-14px) rotate(-4deg)}60%{transform:translateY(0) rotate(3deg)}}
-.lp-duo{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:18px auto 4px;max-width:360px;height:190px}
-.lp-duo::before{content:"";position:absolute;inset:auto 10% 6px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,166,255,.28),transparent);filter:blur(6px)}
-.lp-duo .lp-moon{position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8dc,#f5d77a 55%,rgba(245,215,122,0) 72%);opacity:.55;animation:xjGw 5s ease-in-out infinite}
-.lp-duo .xj-duo{position:relative}.lp-duo .xj-m .xj-fl{animation-delay:-2.3s}
-.lp-duo .lp-say{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#f1d79a;white-space:nowrap;text-shadow:0 0 10px rgba(245,215,122,.5)}
+.xs-seer{display:block;overflow:visible}
+.xs-seer .xs-sway{animation:xsSway 9.4s ease-in-out infinite;transform-origin:100px 386px}
+.xs-seer .xs-tor{animation:xsBr 5.6s ease-in-out infinite;transform-origin:100px 180px}
+.xs-seer .xs-head{animation:xsHd 7.7s ease-in-out infinite;transform-origin:100px 84px}
+.xs-seer .xs-bu{animation:xsSw 2.9s ease-in-out infinite;transform-origin:131px 7px}
+.xs-seer .xs-jade{animation:xsSw 3.7s ease-in-out infinite;transform-origin:88px 185px}
+.xs-seer .xs-spin{animation:xsSpin 24s linear infinite;transform-origin:124px 196px}
+.xs-seer .xs-spin2{animation:xsSpin 14s linear infinite reverse;transform-origin:150px 84px}
+.xs-seer .xs-orb{animation:xsOrb 6.6s ease-in-out infinite}
+.xs-seer .xs-glow{animation:xsGl 3.3s ease-in-out infinite}
+.xs-seer .xs-fan{animation:xsFan 8.8s cubic-bezier(.5,0,.3,1) infinite;transform-origin:122px 160px}
+.xs-seer .xs-eye{transform-box:fill-box;transform-origin:center;transition:transform .09s}
+.xs-seer.xs-blink .xs-eye{transform:scaleY(.08)}
+.xs-seer .xs-iris{transition:transform .5s ease}
+@keyframes xsSway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+@keyframes xsBr{0%,100%{transform:scale(1,1)}45%{transform:scale(1.008,1.014)}}
+@keyframes xsHd{0%,100%{transform:rotate(-1.4deg)}35%{transform:rotate(1.6deg)}70%{transform:rotate(.2deg)}}
+@keyframes xsSw{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes xsSpin{to{transform:rotate(360deg)}}
+@keyframes xsOrb{0%,100%{transform:translate(0,0)}33%{transform:translate(-4px,-6px)}66%{transform:translate(3px,-2px)}}
+@keyframes xsGl{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes xsFan{0%,30%{transform:rotate(0) scaleX(1)}38%{transform:rotate(-9deg) scaleX(1)}46%{transform:rotate(2deg)}52%,78%{transform:rotate(0)}84%{transform:rotate(-4deg) scaleX(.94)}92%,100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.xs-seer *{animation:none!important}.xs-seer animate{display:none}}
 
-/* sub-tabs: one clean scrolling row */
-#bz-sub .bz-fseg{display:flex!important;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px 2px!important;margin:0 0 10px!important;background:none!important;border:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
-#bz-sub .bz-fseg::-webkit-scrollbar{display:none}
-#bz-sub .bz-fseg button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:8px 15px!important;border-radius:999px;border:1px solid rgba(232,196,120,.28);background:rgba(255,255,255,.04);font-size:14px!important;white-space:nowrap;scroll-snap-align:center;min-height:38px}
-#bz-sub .bz-fseg button:first-child{margin-left:8px}#bz-sub .bz-fseg button:last-child{margin-right:18px}
-#bz-sub .bz-fseg button i{display:inline;font-size:12px}
-#bz-sub .bz-fseg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1030;border-color:transparent;box-shadow:0 0 14px rgba(245,215,122,.35)}
+.xs-pt{overflow:hidden}
+.xs-seer.xs-talk .xs-head{animation:xsHd 7.7s ease-in-out infinite,xsTalk .9s ease-in-out infinite}
+@keyframes xsTalk{0%,100%{translate:0 0}50%{translate:0 -.6px}}
+.bz-seer{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:6px 10px 6px 6px;border-radius:999px 16px 16px 999px;background:linear-gradient(90deg,rgba(245,215,122,.13),rgba(255,255,255,.02));border:1px solid rgba(245,215,122,.22)}
+.bz-seer-av{flex:0 0 46px;width:46px;height:46px;padding:0;border-radius:50%;overflow:hidden;border:1.5px solid #e8c46a;box-shadow:0 0 0 3px rgba(232,196,106,.15),0 0 14px rgba(245,215,122,.35);background:none;cursor:pointer;animation:xsRing 4s ease-in-out infinite}
+.bz-seer-av:active{transform:scale(.94)}
+@keyframes xsRing{50%{box-shadow:0 0 0 5px rgba(232,196,106,.06),0 0 20px rgba(245,215,122,.5)}}
+.bz-seer-t{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.bz-seer-t b{font-size:11px;letter-spacing:.15em;color:#e8c46a;font-weight:600}
+.bz-say{font-family:"Noto Serif SC","Songti SC",serif;font-size:13.5px;line-height:1.5;color:#fff3df;min-height:1.5em;transition:opacity .4s,filter .4s}
+.bz-say::after{content:"";display:inline-block;width:1px;height:1em;margin-left:2px;vertical-align:-2px;background:#e8c46a;animation:xsCar 1s steps(2) infinite}
+.bz-say.bz-say-out{opacity:0;filter:blur(2px)}
+@keyframes xsCar{50%{opacity:0}}
+.lp-duo{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:0;margin:22px auto 4px;max-width:460px;min-height:260px}
+.lp-duo::before{content:"";position:absolute;inset:auto 0 0;height:140px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,166,255,.25),transparent);filter:blur(8px)}
+.lp-duo .lp-moon{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8dc,#f5d77a 55%,rgba(245,215,122,0) 72%);opacity:.5;animation:xsGl 6s ease-in-out infinite}
+.lp-duo .xs-seer{position:relative;cursor:pointer}.lp-duo .xs-m{margin-right:-20px}.lp-duo .xs-f{margin-left:-20px}
+.lp-duo .xs-f .xs-sway{animation-delay:-4.1s}.lp-duo .xs-f .xs-head{animation-delay:-2.6s}
+.lp-sayw{position:relative;align-self:center;z-index:2;padding:10px 12px;border-radius:14px;background:rgba(20,12,38,.72);border:1px solid rgba(232,196,106,.35);backdrop-filter:blur(4px);box-shadow:0 6px 24px rgba(0,0,0,.35);min-height:74px}
+.lp-sayw .bz-say{display:block;font-size:13px}
+.lp-sayw .bz-say::before{content:attr(data-who) "：";display:block;font-family:inherit;font-size:11px;letter-spacing:.2em;color:#e8c46a;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -2966,46 +2969,145 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
   const scrollHead = k => { const s = SCROLL[k]; return s ? `<div class="bz-scroll">${ZEN_ART.svg(k, 'za-bg')}${ZEN_ART.corner.replace('za-corner', 'za-corner tl')}${ZEN_ART.corner.replace('za-corner', 'za-corner br')}<div class="bz-scroll-t">${s[0]}</div><div class="bz-scroll-s">${s[1]}</div><div class="bz-scroll-q">「${s[2]}」<span>—— ${s[3]}</span></div></div>` : ''; };
   const ownerName = () => { const n = ((S.inp && S.inp.name) || '').trim(); return n ? (/^[\x00-\x7F]+$/.test(n) ? `${n} 的` : `${n}的`) : ''; };
   const siteTitle = () => { const n = ((S.inp && S.inp.name) || '').trim(); return n ? `${n} · 玄镜` : '玄镜'; };
-  // ---------- 玄镜 companions: 仙子 & 仙君 (original animated SVG) ----------
-  const XJ_DUO = (k, w, cls) => {
-    const F = k === 'f', H = Math.round(w * 1.4);
-    const eye = (x) => `<g class="xj-bl"><ellipse cx="${x}" cy="97" rx="${F ? 6.2 : 5.4}" ry="${F ? 8 : 6.6}" fill="#2a1840"/><ellipse cx="${x}" cy="99" rx="${F ? 4 : 3.4}" ry="${F ? 4.6 : 3.6}" fill="${F ? '#7c3aed' : '#1e3a8a'}" opacity=".55"/><circle cx="${x + 2}" cy="${F ? 93.5 : 94.5}" r="2.1" fill="#fff"/><circle cx="${x - 2}" cy="101" r="1" fill="#fff" opacity=".8"/></g>`;
-    const lash = (x, d) => F ? `<path d="M${x - 7} ${91 + d} Q${x} 85 ${x + 7} 90" stroke="#1c1028" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : `<path d="M${x - 6.5} 92 Q${x} 88.5 ${x + 6.5} 91.5" stroke="#1c1028" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-    const brow = F ? `<path d="M79 82 Q86 79 93 81" stroke="#3b2a4a" stroke-width="1.4" fill="none"/><path d="M107 81 Q114 79 121 82" stroke="#3b2a4a" stroke-width="1.4" fill="none"/>`
-      : `<path d="M78 83 Q86 78.5 94 81" stroke="#1c1028" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M106 81 Q114 78.5 122 83" stroke="#1c1028" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-    const sp = (x, y, s, d) => `<path class="xj-sp" style="animation-delay:${d}s" d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="#fde68a"/>`;
-    const g = `xj${k}`;
-    const defs = `<defs><radialGradient id="${g}sk" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff4ec"/><stop offset="1" stop-color="#ffd8c2"/></radialGradient>
-<linearGradient id="${g}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F ? '#3a2350' : '#1f2540'}"/><stop offset="1" stop-color="#0f0a18"/></linearGradient>
-<linearGradient id="${g}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F ? '#fde7f3' : '#eef4ff'}"/><stop offset=".55" stop-color="${F ? '#e9c8f5' : '#9db4f0'}"/><stop offset="1" stop-color="${F ? '#a78bfa' : '#3446a8'}"/></linearGradient>
-<radialGradient id="${g}gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>`;
-    const back = F ? `<g class="xj-hb"><path d="M62 82 Q48 170 64 246 Q84 258 100 244 Q116 258 136 246 Q152 170 138 82 Z" fill="url(#${g}h)"/></g>`
-      : `<g class="xj-hb"><path d="M68 86 Q60 160 74 232 Q100 244 126 232 Q140 160 132 86 Z" fill="url(#${g}h)"/></g>`;
-    const ribbon = F ? `<path class="xj-rb" d="M22 178 Q55 140 100 152 Q146 164 180 126" stroke="#f9a8d4" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/><path class="xj-rb xj-rb2" d="M26 230 Q62 210 96 222 Q140 236 178 206" stroke="#c4b5fd" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>` : '';
-    const robe = F ? `<path d="M70 140 Q100 131 130 140 L152 258 Q100 274 48 258 Z" fill="url(#${g}r)"/><path d="M86 137 L100 164 L114 137" stroke="#fff" stroke-width="3" fill="none"/><path d="M90 137 L100 156 L110 137" stroke="#f472b6" stroke-width="2" fill="none"/><rect x="73" y="174" width="54" height="10" rx="4" fill="#f472b6"/><g class="xj-tl"><path d="M96 184 Q92 204 88 214 M104 184 Q108 204 112 214" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/></g>`
-      : `<path d="M62 142 Q100 128 138 142 L154 264 Q100 278 46 264 Z" fill="url(#${g}r)"/><path d="M86 135 L106 176" stroke="#fff" stroke-width="5"/><path d="M114 135 L98 162" stroke="#fff" stroke-width="5"/><path d="M86 135 L106 176" stroke="#d4af37" stroke-width="1.2"/><rect x="66" y="178" width="68" height="10" rx="3" fill="#1e2a5a"/><g class="xj-tl"><line x1="80" y1="188" x2="80" y2="202" stroke="#d4af37" stroke-width="1.5"/><circle cx="80" cy="207" r="6" fill="#34d399" stroke="#d4af37" stroke-width="1.5"/><path d="M80 213 L78 228 M80 213 L82 228" stroke="#ef4444" stroke-width="1.6"/></g>`;
-    const sleeves = F ? `<path d="M74 146 Q40 176 44 218 Q62 226 80 214 Q78 182 86 160 Z" fill="url(#${g}r)" stroke="#fff" stroke-opacity=".5"/><path d="M126 146 Q160 172 154 206 Q138 214 122 204 Q124 178 116 160 Z" fill="url(#${g}r)" stroke="#fff" stroke-opacity=".5"/><circle cx="62" cy="214" r="6" fill="url(#${g}sk)"/><circle cx="140" cy="203" r="6" fill="url(#${g}sk)"/>
-<g class="xj-ln"><line x1="140" y1="206" x2="140" y2="222" stroke="#d4af37" stroke-width="1.5"/><circle cx="140" cy="238" r="26" fill="url(#${g}gl)" class="xj-glow"/><rect x="132" y="221" width="16" height="4" rx="2" fill="#d4af37"/><ellipse cx="140" cy="238" rx="11" ry="13" fill="#ef4444"/><path d="M134 228 Q131 238 134 248 M146 228 Q149 238 146 248 M140 225 V251" stroke="#fca5a5" stroke-width="1" fill="none"/><rect x="132" y="250" width="16" height="4" rx="2" fill="#d4af37"/><path d="M140 254 V266" stroke="#ef4444" stroke-width="2.5"/></g>`
-      : `<path d="M64 148 Q38 186 46 228 Q64 236 80 224 Q76 190 84 162 Z" fill="url(#${g}r)" stroke="#fff" stroke-opacity=".5"/><path d="M136 148 Q156 168 146 196 Q132 204 120 194 Q122 174 116 160 Z" fill="url(#${g}r)" stroke="#fff" stroke-opacity=".5"/><circle cx="63" cy="226" r="6" fill="url(#${g}sk)"/>
-<g class="xj-fan"><path d="M128 184 L96 150 A46 46 0 0 1 150 140 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1"/><path d="M128 184 L104 146 M128 184 L114 141 M128 184 L125 139 M128 184 L137 138" stroke="#d6b27a" stroke-width=".8"/><path d="M104 156 L112 148 L118 153 L126 144 L136 152" stroke="#334155" stroke-width="1.4" fill="none"/><circle cx="141" cy="147" r="3" fill="#ef4444" opacity=".8"/><circle cx="128" cy="184" r="6" fill="url(#${g}sk)"/></g>`;
-    const head = `<rect x="92" y="122" width="16" height="18" fill="url(#${g}sk)"/><ellipse cx="100" cy="93" rx="${F ? 34 : 32}" ry="${F ? 37 : 38}" fill="url(#${g}sk)"/>`;
-    const front = F ? `<circle cx="100" cy="47" r="17" fill="url(#${g}h)"/><path d="M66 94 Q64 52 100 50 Q136 52 134 94 Q128 70 116 65 Q111 80 99 71 Q90 82 80 69 Q72 78 66 94 Z" fill="url(#${g}h)"/><path class="xj-lk" d="M67 86 Q60 122 70 152 Q75 128 73 100 Z" fill="url(#${g}h)"/><path class="xj-lk xj-lk2" d="M133 86 Q140 122 130 152 Q125 128 127 100 Z" fill="url(#${g}h)"/>
-<line x1="108" y1="42" x2="134" y2="30" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round"/><g class="xj-bd"><line x1="130" y1="32" x2="130" y2="46" stroke="#d4af37" stroke-width="1"/><circle cx="130" cy="49" r="3.2" fill="#a78bfa"/></g>
-<g transform="translate(78 58)">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="3.4" ry="6" cy="-5" fill="#f9a8d4" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#fde68a"/></g><path d="M100 70 q-3 4 0 7 q3 -3 0 -7z" fill="#e11d48"/>`
-      : `<circle cx="100" cy="46" r="13" fill="url(#${g}h)"/><path d="M88 46 L91 31 L100 39 L109 31 L112 46 Z" fill="#d4af37"/><line x1="78" y1="41" x2="124" y2="38" stroke="#e8c46a" stroke-width="2.4" stroke-linecap="round"/><circle cx="125" cy="38" r="2.6" fill="#34d399"/>
-<path d="M68 96 Q65 54 100 52 Q135 54 132 96 Q126 72 106 63 Q101 75 98 63 Q76 72 68 96 Z" fill="url(#${g}h)"/><path class="xj-lk" d="M70 88 Q62 126 74 166" stroke="url(#${g}h)" stroke-width="5" fill="none" stroke-linecap="round"/><path class="xj-lk xj-lk2" d="M130 88 Q138 126 126 166" stroke="url(#${g}h)" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    const face = `${brow}${lash(86, 0)}${lash(114, -1)}${eye(86)}${eye(114)}${F ? '<ellipse cx="80" cy="109" rx="6" ry="3" fill="#fb7185" opacity=".35"/><ellipse cx="120" cy="109" rx="6" ry="3" fill="#fb7185" opacity=".35"/>' : '<path d="M100 101 L98 107 L101 108" stroke="#e0a890" stroke-width="1.2" fill="none"/>'}<path d="M${F ? 95 : 94} 114 Q100 ${F ? 119 : 117} ${F ? 105 : 106} 114" stroke="${F ? '#e11d48' : '#b4533e'}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    const fx = `${sp(28, 60, 6, 0)}${sp(172, 84, 5, 1.2)}${sp(40, 120, 4, 2.1)}${sp(166, 30, 4, .6)}`;
-    return `<svg class="xj-duo ${cls || ''}" width="${w}" height="${H}" viewBox="0 0 200 280" aria-label="${F ? '玄镜仙子' : '玄镜仙君'}" role="img">${defs}<ellipse cx="100" cy="270" rx="58" ry="7" fill="#c4b5fd" opacity=".18" class="xj-sh"/><g class="xj-fl">${ribbon}${back}${robe}${sleeves}${head}${front}${face}</g>${fx}</svg>`;
+  // ---------- 玄镜命理师：仙子·月瑶 & 仙君·星澜 (original SVG, fashion-illustration style) ----------
+  const XJ_SEER = (k, w, portrait) => {
+    const F = k === 'f', g = 'xs' + k, vb = portrait ? (F ? '58 8 84 84' : '58 6 84 84') : '0 0 200 400', H = portrait ? w : w * 2;
+    const A = (attr, vals, dur, extra) => `<animate attributeName="${attr}" values="${vals}" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines="${vals.split(';').slice(1).map(() => '.45 0 .55 1').join(';')}" ${extra || ''}/>`;
+    const defs = `<defs>
+<linearGradient id="${g}sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe2d2"/><stop offset=".6" stop-color="#f0c6ad"/><stop offset="1" stop-color="#d9a487"/></linearGradient>
+<radialGradient id="${g}fc" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fdebdf"/><stop offset=".7" stop-color="#f1c9b1"/><stop offset="1" stop-color="#d79f84"/></radialGradient>
+<linearGradient id="${g}hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2233"/><stop offset=".45" stop-color="#0d0a12"/><stop offset=".55" stop-color="#3b3150"/><stop offset="1" stop-color="#07050b"/></linearGradient>
+<linearGradient id="${g}rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${F ? '#4a0d1f' : '#0b1430'}"/><stop offset=".35" stop-color="${F ? '#9e1b3c' : '#1d2f63'}"/><stop offset=".55" stop-color="${F ? '#c8325a' : '#2c4589'}"/><stop offset=".75" stop-color="${F ? '#8a1533' : '#182a5a'}"/><stop offset="1" stop-color="${F ? '#3b0817' : '#070d22'}"/></linearGradient>
+<linearGradient id="${g}gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#d9a93e"/><stop offset="1" stop-color="#8a6417"/></linearGradient>
+<linearGradient id="${g}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F ? '#ffd6e7' : '#cfe0ff'}" stop-opacity=".55"/><stop offset="1" stop-color="${F ? '#f5b5d0' : '#9fb8ff'}" stop-opacity=".12"/></linearGradient>
+<linearGradient id="${g}lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F ? '#d0345e' : '#b5766a'}"/><stop offset="1" stop-color="${F ? '#8e1238' : '#8e544b'}"/></linearGradient>
+<radialGradient id="${g}gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".95"/><stop offset=".45" stop-color="#ffcf6b" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
+<radialGradient id="${g}au" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="${F ? '#ff9ec4' : '#8fb4ff'}" stop-opacity=".28"/><stop offset="1" stop-color="${F ? '#ff9ec4' : '#8fb4ff'}" stop-opacity="0"/></radialGradient></defs>`;
+    const eye = (x, s) => { const id = `${g}e${x}`, o = x + 6.2 * s, n = x - 6 * s;
+      return `<g transform="translate(${x} 53) scale(${F ? .78 : .74}) translate(${-x} -53)"><clipPath id="${id}"><path d="M${n} 53.8 C${x - 3 * s} 49.4 ${x + 3 * s} 49.2 ${o} 52.4 C${x + 3 * s} 56.4 ${x - 3 * s} 56.8 ${n} 53.8Z"/></clipPath><g class="xs-eye"><path d="M${n} 53.8 C${x - 3 * s} 49.4 ${x + 3 * s} 49.2 ${o} 52.4 C${x + 3 * s} 56.4 ${x - 3 * s} 56.8 ${n} 53.8Z" fill="#fbf4ef"/>
+<g clip-path="url(#${id})"><g class="xs-iris"><circle cx="${x + .3 * s}" cy="53.3" r="3.05" fill="${F ? '#5a3424' : '#3a2416'}"/><circle cx="${x + .3 * s}" cy="53.3" r="3.05" fill="none" stroke="#1a0d08" stroke-width=".55"/><circle cx="${x + .3 * s}" cy="53.4" r="1.45" fill="#0a0503"/><circle cx="${x + 1.3}" cy="52.1" r=".85" fill="#fff"/><circle cx="${x - .9}" cy="54.6" r=".38" fill="#fff" opacity=".7"/></g><path d="M${n} 51 H${o}" stroke="#7a5a50" stroke-width="2.2" opacity=".18"/></g>
+<path d="M${n - .3 * s} 54 C${x - 3 * s} 49 ${x + 3 * s} 48.8 ${o + .4 * s} 52.3${F ? ` L${o + 2.6 * s} 50.6` : ''}" stroke="#140a0c" stroke-width="${F ? 1.55 : 1.3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M${x - 4.6 * s} 50.6 C${x - 1.6 * s} 47.6 ${x + 2.4 * s} 47.6 ${x + 5.4 * s} 49.8" stroke="#8b5e4e" stroke-width=".5" fill="none" opacity=".75"/>
+${F ? `<path d="M${o} 52.2 l${1.6 * s} -1.7 M${x + 4.2 * s} 51 l${1.1 * s} -1.9 M${x + 2.2 * s} 50.2 l${.6 * s} -1.8" stroke="#140a0c" stroke-width=".55" stroke-linecap="round"/>` : ''}<path d="M${n + 1.2 * s} 55.6 C${x - 1 * s} 56.9 ${x + 2.6 * s} 56.4 ${o - .6 * s} 54" stroke="#a8705e" stroke-width=".4" fill="none" opacity=".7"/></g></g>`; };
+    const face = F
+      ? `<path d="M83.5 49 Q83 30 100 28.5 Q117 30 116.5 49 Q116.4 66 107 79.5 Q100 86 93 79.5 Q83.6 66 83.5 49Z" fill="url(#${g}fc)"/>
+<path d="M86.6 46.6 Q91.4 42.6 97.8 44.6 Q91.6 43.8 86.6 46.6Z" fill="#2a1a1a" stroke="#2a1a1a" stroke-width=".55"/><path d="M113.4 46.6 Q108.6 42.6 102.2 44.6 Q108.4 43.8 113.4 46.6Z" fill="#2a1a1a" stroke="#2a1a1a" stroke-width=".55"/>
+<g class="xs-eyes">${eye(91.4, -1)}${eye(108.6, 1)}</g><path d="M100.2 56 Q99.2 62 98.4 63.6 Q100 64.8 101.8 63.8" stroke="#c48d75" stroke-width=".7" fill="none"/>
+<path d="M95 70.6 Q97.6 68.9 100 69.9 Q102.4 68.9 105 70.6 Q102.6 74.6 100 74.6 Q97.4 74.6 95 70.6Z" fill="url(#${g}lp)"/><path d="M95.4 70.7 Q100 71.9 104.6 70.7" stroke="#6d0c2a" stroke-width=".5" fill="none"/><ellipse cx="101.6" cy="72.9" rx="1.3" ry=".5" fill="#fff" opacity=".35"/>
+<ellipse cx="89" cy="62" rx="5" ry="2.6" fill="#f08aa0" opacity=".22"/><ellipse cx="111" cy="62" rx="5" ry="2.6" fill="#f08aa0" opacity=".22"/><path d="M100 39.5 q-1.6 2.4 0 4.4 q1.6 -2 0 -4.4z" fill="#c8102e"/>`
+      : `<path d="M84 47 Q84 28 100 26.5 Q116 28 116 47 Q116.2 64 109.5 76 Q104 83.5 100 83.8 Q96 83.5 90.5 76 Q83.8 64 84 47Z" fill="url(#${g}fc)"/>
+<path d="M86.4 46.2 Q91 43.2 97.8 44.6 L97.6 46.4 Q91.4 45.4 86.8 47.4Z" fill="#120a0a"/><path d="M113.6 46.2 Q109 43.2 102.2 44.6 L102.4 46.4 Q108.6 45.4 113.2 47.4Z" fill="#120a0a"/>
+<g class="xs-eyes">${eye(91.4, -1)}${eye(108.6, 1)}</g><path d="M100.4 54 Q99.4 61 98.4 63 Q100 64.4 102 63.4" stroke="#b47a62" stroke-width=".8" fill="none"/>
+<path d="M95.6 70 Q100 71.6 104.4 70 Q102.4 72.8 100 73 Q97.6 72.8 95.6 70Z" fill="url(#${g}lp)"/><path d="M95.6 70 Q100 71.2 104.4 70" stroke="#5b2a22" stroke-width=".6" fill="none"/><path d="M90 74 Q95 80.5 100 81 Q105 80.5 110 74" stroke="#c9937a" stroke-width=".4" fill="none" opacity=".7"/>`;
+    // hair
+    const hairBack = F
+      ? `<g class="xs-hb"><path d="M84 36 Q72 80 74 150 Q74 210 64 262 Q86 250 92 200 Q95 150 96 104 L104 104 Q106 150 110 196 Q116 236 134 250 Q126 206 126 150 Q128 80 116 36Z" fill="url(#${g}hr)">${A('d', 'M84 36 Q72 80 74 150 Q74 210 64 262 Q86 250 92 200 Q95 150 96 104 L104 104 Q106 150 110 196 Q116 236 134 250 Q126 206 126 150 Q128 80 116 36Z;M84 36 Q70 82 71 150 Q70 212 58 258 Q84 252 91 202 Q95 150 96 104 L104 104 Q106 150 111 198 Q118 240 138 246 Q128 206 128 150 Q129 80 116 36Z;M84 36 Q72 80 74 150 Q74 210 64 262 Q86 250 92 200 Q95 150 96 104 L104 104 Q106 150 110 196 Q116 236 134 250 Q126 206 126 150 Q128 80 116 36Z', 7.3)}</path></g>`
+      : `<g class="xs-hb"><path d="M85 34 Q76 80 80 136 Q82 170 76 196 Q92 190 95 160 L96 104 L104 104 L105 160 Q108 190 124 196 Q118 170 120 136 Q124 80 115 34Z" fill="url(#${g}hr)">${A('d', 'M85 34 Q76 80 80 136 Q82 170 76 196 Q92 190 95 160 L96 104 L104 104 L105 160 Q108 190 124 196 Q118 170 120 136 Q124 80 115 34Z;M85 34 Q74 80 77 136 Q78 172 71 194 Q90 192 95 160 L96 104 L104 104 L105 160 Q110 192 128 192 Q121 170 122 136 Q125 80 115 34Z;M85 34 Q76 80 80 136 Q82 170 76 196 Q92 190 95 160 L96 104 L104 104 L105 160 Q108 190 124 196 Q118 170 120 136 Q124 80 115 34Z', 8.1)}</path></g>`;
+    const hairFront = F
+      ? `<ellipse cx="100" cy="19" rx="13" ry="9" fill="url(#${g}hr)"/><path d="M82.6 50 Q80 24 100 21 Q121 23 117.6 50 Q115 35 104 31 Q95 36 88 33 Q84 40 82.6 50Z" fill="url(#${g}hr)"/><path d="M88.5 33 Q83 45 84.8 62" stroke="#120d18" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path class="xs-lk" d="M84 50 Q80 70 83 92 Q85 110 80 128" stroke="url(#${g}hr)" stroke-width="2.6" fill="none" stroke-linecap="round">${A('d', 'M84 50 Q80 70 83 92 Q85 110 80 128;M84 50 Q79 71 81 93 Q82 111 76 127;M84 50 Q80 70 83 92 Q85 110 80 128', 5.1)}</path>
+<path d="M92 20 Q100 14 112 19" stroke="#6b5a86" stroke-width=".7" fill="none" opacity=".7"/><path d="M84 34 Q92 26 104 27" stroke="#5c4b78" stroke-width=".6" fill="none" opacity=".6"/>
+<path d="M110 16 L134 6" stroke="url(#${g}gd)" stroke-width="1.6" stroke-linecap="round"/><g transform="translate(110 16)">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="1.6" ry="3.2" cy="-2.6" fill="#f3c34f" transform="rotate(${a})"/>`).join('')}<circle r="1.4" fill="#d81b60"/></g>
+<g class="xs-bu"><path d="M131 7.5 V20 M133.5 6.5 V23 M128.5 8.5 V18" stroke="#d9a93e" stroke-width=".5"/><circle cx="131" cy="21" r="1.2" fill="#e0457b"/><circle cx="133.5" cy="24" r="1.2" fill="#f3c34f"/><circle cx="128.5" cy="19" r="1" fill="#7ad1c3"/></g>`
+      : `<ellipse cx="100" cy="17" rx="9" ry="7" fill="url(#${g}hr)"/><path d="M92 18 L94 8 L100 13 L106 8 L108 18Z" fill="url(#${g}gd)"/><path d="M84 14 L118 11" stroke="url(#${g}gd)" stroke-width="1.6" stroke-linecap="round"/><circle cx="119" cy="11" r="1.6" fill="#4fd1a5"/>
+<path d="M83.6 48 Q80 22 100 20 Q121 22 116.4 48 Q114 33 103 28 Q101 36 98 28 Q88 32 83.6 48Z" fill="url(#${g}hr)"/>
+<path class="xs-lk" d="M86 40 Q81 60 84 80 Q86 96 82 110" stroke="url(#${g}hr)" stroke-width="2.2" fill="none" stroke-linecap="round">${A('d', 'M86 40 Q81 60 84 80 Q86 96 82 110;M86 40 Q80 61 82 81 Q83 97 78 109;M86 40 Q81 60 84 80 Q86 96 82 110', 4.7)}</path>
+<path class="xs-lk" d="M114 40 Q119 60 116 80 Q114 96 118 110" stroke="url(#${g}hr)" stroke-width="2.2" fill="none" stroke-linecap="round">${A('d', 'M114 40 Q119 60 116 80 Q114 96 118 110;M114 40 Q120 61 118 81 Q117 97 122 109;M114 40 Q119 60 116 80 Q114 96 118 110', 5.6)}</path>
+<path d="M90 24 Q100 19 111 23" stroke="#4b5a86" stroke-width=".7" fill="none" opacity=".7"/>`;
+    // body
+    const body = F
+      ? `<path d="M93.6 76 L93 98 L107 98 L106.4 76Z" fill="url(#${g}sk)"/><path d="M93 96 Q72 100 63 112 L64 126 Q100 118 136 126 L137 112 Q128 100 107 96Z" fill="url(#${g}sk)"/>
+<path d="M84 108 Q92 112 98 110 M102 110 Q108 112 116 108" stroke="#c9937a" stroke-width=".55" fill="none" opacity=".7"/>
+<g class="xs-tor"><path d="M63.5 121 Q100 113 136.5 121 Q141 140 132 157 Q122 171 121 178 Q139 200 139 224 Q137 300 147 386 L53 386 Q63 300 61 224 Q61 200 79 178 Q78 171 68 157 Q59 140 63.5 121Z" fill="url(#${g}rb)"/>
+<path d="M120 262 Q124 320 132 386 L142 386 Q132 320 126 258Z" fill="url(#${g}sk)"/><path d="M126 258 Q132 320 142 386" stroke="#e7b75a" stroke-width=".9" fill="none"/><path d="M120 262 Q124 320 132 386" stroke="#e7b75a" stroke-width=".9" fill="none"/>
+<path d="M63.5 121 Q100 113 136.5 121" stroke="url(#${g}gd)" stroke-width="1.6" fill="none"/><path d="M80 176 Q100 182 120 176 L121 184 Q100 190 79 184Z" fill="url(#${g}gd)"/>
+<path d="M74 140 Q86 132 96 142 Q88 150 80 146 M104 142 Q116 132 126 140 Q120 148 110 148" stroke="#e8b85c" stroke-width=".7" fill="none" opacity=".7"/>
+<path d="M70 230 Q86 214 100 230 Q92 244 80 238 M78 300 Q92 286 104 300" stroke="#e8b85c" stroke-width=".7" fill="none" opacity=".55"/>
+<path d="M96 130 Q99 160 98 176 M102 194 Q106 280 104 386" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none"/></g>`
+      : `<path d="M93 74 L92.4 98 L107.6 98 L107 74Z" fill="url(#${g}sk)"/>
+<g class="xs-tor"><path d="M58 112 Q78 99 92 97 L100 126 L108 97 Q122 99 142 112 Q147 150 132 182 Q127 196 127 206 Q132 290 138 386 L62 386 Q68 290 73 206 Q73 196 68 182 Q53 150 58 112Z" fill="url(#${g}rb)"/>
+<path d="M92 97 L100 126 L108 97 Q100 99 92 97Z" fill="url(#${g}sk)"/><path d="M93 103 Q100 108 107 103" stroke="#b8846c" stroke-width=".5" fill="none"/><path d="M100 112 V124" stroke="#c48d75" stroke-width=".45"/>
+<path d="M92 97 L100 126 L108 97" stroke="url(#${g}gd)" stroke-width="2" fill="none"/><path d="M88.5 98.5 L100 132 M111.5 98.5 L100 132" stroke="#e9edf7" stroke-width="2.2" fill="none" opacity=".85"/>
+<rect x="70" y="176" width="60" height="9" rx="2" fill="#0a0f22"/><path d="M70 176 H130 M70 185 H130" stroke="url(#${g}gd)" stroke-width=".9"/><circle cx="100" cy="180.5" r="3.6" fill="url(#${g}gd)"/>
+<g class="xs-jade"><path d="M88 185 V200" stroke="#d9a93e" stroke-width=".8"/><circle cx="88" cy="204" r="4.2" fill="#3fb68b" stroke="#d9a93e" stroke-width=".8"/><circle cx="88" cy="204" r="1.4" fill="#0b1430"/><path d="M88 208 L86.6 222 M88 208 L89.4 222" stroke="#c62828" stroke-width="1"/></g>
+<path d="M100 190 V386" stroke="url(#${g}gd)" stroke-width="1.2" opacity=".75"/><path d="M78 120 Q72 150 76 176 M122 120 Q128 150 124 176" stroke="#fff" stroke-opacity=".1" stroke-width="4" fill="none"/>
+<path d="M80 300 Q90 288 100 300 Q110 288 120 300" stroke="#d9a93e" stroke-width=".7" fill="none" opacity=".5"/></g>`;
+    // arms & props
+    const arms = F
+      ? `<path d="M66 118 Q52 140 53 160 Q56 176 74 186" stroke="url(#${g}sk)" stroke-width="8" fill="none" stroke-linecap="round"/><ellipse cx="77" cy="187" rx="4.6" ry="3.4" fill="url(#${g}sk)" transform="rotate(20 77 187)"/>
+<path d="M134 118 Q146 140 147 160 Q146 176 130 188" stroke="url(#${g}sk)" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M62 120 Q42 150 46 176 Q60 192 72 186 Q56 170 60 152 Q62 136 70 128Z" fill="url(#${g}sh)"/><path d="M138 120 Q156 146 154 172 Q146 186 132 186 Q148 160 132 128Z" fill="url(#${g}sh)"/>
+<g class="xs-prop"><circle cx="124" cy="196" r="30" fill="url(#${g}gl)" class="xs-glow"/><circle cx="124" cy="196" r="15.5" fill="#2b1608" stroke="url(#${g}gd)" stroke-width="1.8"/>
+<g class="xs-spin"><circle cx="124" cy="196" r="12" fill="none" stroke="#e8c46a" stroke-width=".6" stroke-dasharray="1.2 1.6"/><circle cx="124" cy="196" r="8.6" fill="none" stroke="#e8c46a" stroke-width=".5"/>${['☰', '☱', '☲', '☳', '☴', '☵', '☶', '☷'].map((t, i) => { const a = i * Math.PI / 4; return `<text x="${(124 + 10.4 * Math.sin(a)).toFixed(1)}" y="${(197.2 - 10.4 * Math.cos(a)).toFixed(1)}" font-size="3.4" fill="#ffe08a" text-anchor="middle">${t}</text>`; }).join('')}</g>
+<path d="M124 189 L125 196 L124 203 L123 196Z" fill="#ff4d4d"/><circle cx="124" cy="196" r="1.4" fill="#ffe08a"/></g>
+<ellipse cx="131" cy="190" rx="4" ry="3.2" fill="url(#${g}sk)"/>`
+      : `<path d="M62 116 Q46 156 52 200 Q62 214 76 204 Q66 164 74 124Z" fill="url(#${g}rb)"/><ellipse cx="63" cy="206" rx="4.4" ry="5.6" fill="url(#${g}sk)"/>
+<path d="M138 116 Q154 132 152 154 Q148 168 126 166 Q136 148 128 128Z" fill="url(#${g}rb)"/>
+<g class="xs-prop"><g class="xs-fan"><path d="M122 160 L102 124 A41 41 0 0 1 152 122Z" fill="#f6ead0" stroke="#8a6417" stroke-width=".7"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M122 160 L${(102 + i * 10).toFixed(0)} ${(124 - Math.sin(i / 5 * Math.PI) * 6).toFixed(1)}" stroke="#c9a46a" stroke-width=".45"/>`).join('')}
+<path d="M108 134 L114 128 L119 132 L126 124 L134 131 L140 127" stroke="#2b3550" stroke-width="1" fill="none"/><text x="132" y="140" font-size="5" fill="#8a1c1c" font-family="serif">玄</text></g><circle cx="122" cy="160" r="2" fill="url(#${g}gd)"/></g>
+<ellipse cx="124" cy="163" rx="4.6" ry="4" fill="url(#${g}sk)"/>`;
+    const shawl = F ? `<path d="M60 124 Q30 190 40 262 Q46 300 36 340" stroke="url(#${g}sh)" stroke-width="7" fill="none" stroke-linecap="round">${A('d', 'M60 124 Q30 190 40 262 Q46 300 36 340;M60 124 Q24 194 36 262 Q40 304 26 336;M60 124 Q34 186 44 262 Q50 298 42 342;M60 124 Q30 190 40 262 Q46 300 36 340', 6.2)}</path>
+<path d="M140 124 Q170 170 162 230 Q158 270 170 304" stroke="url(#${g}sh)" stroke-width="6" fill="none" stroke-linecap="round">${A('d', 'M140 124 Q170 170 162 230 Q158 270 170 304;M140 124 Q176 172 168 232 Q166 272 180 300;M140 124 Q166 168 158 228 Q152 268 162 306;M140 124 Q170 170 162 230 Q158 270 170 304', 7.4)}</path>`
+      : `<path d="M60 112 Q36 200 44 300 Q48 350 40 388" stroke="${'#0a1230'}" stroke-opacity=".55" stroke-width="9" fill="none" stroke-linecap="round">${A('d', 'M60 112 Q36 200 44 300 Q48 350 40 388;M60 112 Q30 204 38 300 Q40 352 28 386;M60 112 Q40 196 48 300 Q54 348 48 390;M60 112 Q36 200 44 300 Q48 350 40 388', 8.4)}</path>
+<g class="xs-orb"><circle cx="150" cy="84" r="12" fill="url(#${g}gl)"/><g class="xs-spin2"><circle cx="150" cy="84" r="7" fill="none" stroke="#ffe08a" stroke-width=".5" stroke-dasharray="1 1.4"/><path d="M150 77 A7 7 0 0 1 150 91 A3.5 3.5 0 0 1 150 84 A3.5 3.5 0 0 0 150 77Z" fill="#ffe08a" opacity=".85"/><circle cx="150" cy="80.5" r=".9" fill="#1a1030"/><circle cx="150" cy="87.5" r=".9" fill="#ffe08a"/></g></g>`;
+    const dust = portrait ? '' : [[40, 380, 9, 0], [160, 370, 11, 2.5], [70, 360, 13, 5], [130, 390, 10, 1.2], [100, 380, 12, 7], [52, 330, 14, 3.6], [150, 340, 9.5, 6.1]].map(([x, y, d, l]) => `<circle cx="${x}" cy="${y}" r="${(1 + (x % 3) * .4).toFixed(1)}" fill="#ffe7a3"><animate attributeName="cy" values="${y};${y - 330}" dur="${d}s" begin="-${l}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.6;0" dur="${d}s" begin="-${l}s" repeatCount="indefinite"/></circle>`).join('');
+    const fig = `<g class="xs-sway">${shawl}${hairBack}${body}${arms}<g class="xs-head">${face}${hairFront}</g></g>`;
+    return `<svg class="xs-seer xs-${k}${portrait ? ' xs-pt' : ''}" width="${w}" height="${H}" viewBox="${vb}" role="img" aria-label="${F ? '玄镜命理师 · 月瑶' : '玄镜命理师 · 星澜'}" preserveAspectRatio="xMidYMid slice">${defs}${portrait ? `<rect x="0" y="0" width="200" height="400" fill="${F ? '#2a0f22' : '#0e1430'}"/>` : `<ellipse cx="100" cy="190" rx="100" ry="200" fill="url(#${g}au)"/><ellipse cx="100" cy="390" rx="62" ry="6" fill="#000" opacity=".35"/>`}${fig}${dust}</svg>`;
   };
+  const SEER_NAME = { f: '月瑶', m: '星澜' };
   const XJ_MARK = (s, c) => `<svg class="${c || ''}" width="${s}" height="${s}" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="92" stroke="#d4af37" stroke-width="3"/><circle cx="100" cy="100" r="80" stroke="#d4af37" stroke-width="1.2" opacity=".6"/><circle cx="100" cy="100" r="54" stroke="#d4af37" stroke-width="3"/><path d="M100 46 a27 27 0 0 1 0 54 a27 27 0 0 0 0 54" stroke="#d4af37" stroke-width="3"/><circle cx="100" cy="73" r="6" fill="#d4af37"/><circle cx="100" cy="127" r="6" stroke="#d4af37" stroke-width="2.4"/><path d="M40 70 A66 66 0 0 1 70 38" stroke="#d4af37" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`;
   const card = (id, title, body, cls = '') => `<div class="bz-card ${cls}" id="${id}">${title ? `<h2>${XUAN[id] ? `<span class="bz-xn">${XUAN[id]}</span>` : ''}${title}</h2>` : ''}${body}</div>`;
   const scoreCat = (label, s, lv, tip, long) => `<div class="bz-card bz-cat"><h3><span>${label}</span><span class="bz-num ${lvc(lv)}">${s}<span class="bz-lvtag ${lvc(lv)}">${lv}</span></span></h3><div class="bz-track"><div class="bz-fill" style="width:${s}%;background:${col(s)}"></div></div>${tip ? `<p class="${long ? 'bz-long' : 'bz-tip'}">${tip}</p>` : ''}</div>`;
   const gauge = (s, lv) => { const R = 44, L = Math.PI * 1.5 * R, v = Math.max(0, Math.min(100, s)) / 100 * L, c = col(s);
     return `<svg class="bz-gauge" viewBox="-56 -56 112 104" aria-label="${s} 分 ${lv}"><path d="M-31.1,31.1 A44,44 0 1,1 31.1,31.1" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9" stroke-linecap="round"/><path d="M-31.1,31.1 A44,44 0 1,1 31.1,31.1" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${v} ${L}" style="filter:drop-shadow(0 0 6px ${c})"/><text class="bz-gnum" data-v="${s}" y="6" text-anchor="middle" font-size="34" font-weight="700" fill="${c}" font-family="Georgia,serif">${s}</text><text y="30" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${lv}</text></svg>`; };
-  const BUD_SAY = [['今天也要好好爱自己', '慢慢来，比较快', '先照顾好自己 🍵'], ['稳稳的就很好', '照你的节奏走 ✨', '我陪你一起看'], ['好运在靠近你哦', '今天你会发光 ✨', '大胆一点吧！'], ['好时机，冲呀 🌞', '你超棒的！', '天时站在你这边']];
-  const buddy = s => { try { const d = (S.date || '').replace(/\D/g, ''), n = (+d.slice(-2) || 0) + (S.tab || '').length, k = n % 2 ? 'm' : 'f', L = BUD_SAY[s >= 75 ? 3 : s >= 60 ? 2 : s >= 45 ? 1 : 0]; return `<span class="bz-buddy" data-buddy="1"><span class="bz-bub">${L[n % L.length]}</span>${XJ_DUO(k, 64, 'xj-' + k)}</span>`; } catch (e) { return ''; } };
-  const hero = (small, s, lv, title, lines) => `<div class="bz-card bz-hero bz-hero2 ${s >= 75 ? 'bz-lucky' : ''}"><div class="bz-hl">${gauge(s, lv)}<div class="bz-hs">${small}</div>${buddy(s)}</div><div class="bz-hr">${title}${vibe(s, small)}${lines.join('')}</div></div>`;
+  const SEER_POOL = {
+    hi: ['气场正旺，想推进的事今天落子最稳。', '贵气在你这边，主动开口，答案会比想象中好。', '这是顺水行舟的时刻，别犹豫，先迈第一步。', '你的光芒今天藏不住，适合被人看见。', '运势在高点，记得把好运分一点给身边的人。', '天时地利都给了，剩下的人和，靠你一个微笑。', '把今天当成播种日，种下的都会发芽。', '心里那件想了很久的事，今天可以开始了。', '顺的时候更要稳，签字前多看一眼就万无一失。', '今天说出口的愿望，比平时更容易被听见。'],
+    mid: ['不急不躁，就是最好的节奏。', '平稳的日子，最适合打磨基本功。', '把一件小事做到最好，运就会慢慢聚过来。', '多听少说，今天的贵人藏在对话里。', '水到渠成，你只需要把渠修好。', '今天适合整理：桌面、心情、计划都清一清。', '别和别人比速度，你有自己的时辰。', '稳中求进，一步一个脚印最踏实。', '有疑问就请教长辈，答案会让你豁然开朗。', '照顾好身体，就是在给运势充电。'],
+    lo: ['这不是坏运，是天在让你蓄力。', '慢下来，你会看见平时错过的风景。', '今天宜守，守住的每一分都算赢。', '先照顾好自己，其他的明天再说也来得及。', '低潮是用来扎根的，根深了自然叶茂。', '少做决定、多做整理，今天也是好日子。', '深呼吸三次，再回消息，会顺很多。', '把心放宽一点，难事就会变小一点。', '今天适合读书、静坐、早点睡。', '再暗的夜，过了子时就向着天亮。'],
+    lp: [['f', '我是月瑶，看命先看心，心正运自来。'], ['m', '我是星澜，十神如人，五行如气，我帮你读懂它们。'], ['f', '八字不是宿命，是一面镜子，先照见自己。'], ['m', '每一步大运都有它的功课，我们一起拆解。'], ['f', '想知道今天适合做什么？输入生日，三秒就好。'], ['m', '古籍智慧，现代白话。不吓人，只给方向。'], ['f', '你的资料只留在你的手机里，安心问。'], ['m', '财运、事业、姻缘、子女……每一页都有答案。'], ['f', '知道自己的长处，才知道该往哪里发光。'], ['m', '顺势而为，不是认命，是借力。']]
+  };
+  const seerPick = () => { const d = (S.date || '').replace(/\D/g, ''); return ((+d.slice(-2) || 0) + (S.tab || '').length) % 2 ? 'm' : 'f'; };
+  const seer = s => { try { const k = seerPick(); return `<div class="bz-seer" data-s="${s}" data-k="${k}"><button type="button" class="bz-seer-av" aria-label="换一句">${XJ_SEER(k, 46, 1)}</button><div class="bz-seer-t"><b>${SEER_NAME[k]} · 命理师</b><span class="bz-say" aria-live="polite"></span></div></div>`; } catch (e) { return ''; } };
+  const sentences = t => (t || '').replace(/\s+/g, ' ').split(/(?<=[。！？!])/).map(x => x.trim()).filter(x => x.length >= 6 && x.length <= 46 && !/^[（(]/.test(x));
+  function seerLines(el) {
+    if (el.classList.contains('lp-duo')) return SEER_POOL.lp.map(([k, t]) => ({ k, t }));
+    const h = el.closest('.bz-hero'), s = +el.dataset.s || 50, out = [];
+    if (h) {
+      const q = c => [...h.querySelectorAll(c)].map(x => x.textContent.trim()).filter(Boolean);
+      q('.bz-dsdo').forEach(t => out.push('✅ ' + t.replace(/^✅\s*/, '').slice(0, 40)));
+      q('.bz-dsav').forEach(t => out.push('⛔ ' + t.replace(/^⛔\s*/, '').slice(0, 40)));
+      q('.bz-lamp').forEach(t => sentences(t.replace(/^💡\s*给你的明灯：/, '')).slice(0, 2).forEach(x => out.push(x)));
+      [...h.querySelectorAll('.bz-kbr')].forEach(r => { const b = (r.querySelector('b') || {}).textContent, sp = r.querySelector('span'); const x = sp && sentences(sp.textContent)[0]; if (b && x) out.push(`${b}：${x}`); });
+      if (out.length < 3) q('.bz-hr > p').slice(1).forEach(t => sentences(t).slice(0, 2).forEach(x => out.push(x)));
+    }
+    try { const y = S.ch && S.ch.yong, C = { 木: ['绿色', '东方'], 火: ['红色', '南方'], 土: ['黄色、咖啡色', '中央或西南'], 金: ['白色、金色', '西方'], 水: ['黑色、深蓝', '北方'] }[y], nm = (S.raw && S.raw.name || '').trim(), hr = new Date().getHours();
+      if (C) out.push(`你的用神是${y}，多用${C[0]}、往${C[1]}走走，气场会更稳。`);
+      if (nm) out.push(`${nm}，${hr < 11 ? '早安。' : hr < 14 ? '午安。' : hr < 18 ? '下午好。' : '晚上好。'}${s >= 62 ? '今天的你，很有贵气。' : s >= 45 ? '按自己的节奏来就好。' : '累了就歇一歇，不丢人。'}`);
+      out.push(hr < 11 ? '早晨阳气上升，重要的事放在上午做。' : hr < 15 ? '午时火旺，说话慢半拍，少起争执。' : hr < 19 ? '傍晚适合收尾、复盘今天的一件小成就。' : '夜里宜静，放下手机十分钟，心会更清。'); } catch (e) { }
+    const pool = SEER_POOL[s >= 62 ? 'hi' : s >= 45 ? 'mid' : 'lo'].slice().sort(() => Math.random() - .5), ctx = [...new Set(out)].sort(() => Math.random() - .5), mix = [];
+    while (ctx.length || pool.length) { if (ctx.length) mix.push(ctx.shift()); if (ctx.length) mix.push(ctx.shift()); if (pool.length) mix.push(pool.shift()); }
+    return mix.slice(0, 18).map(t => ({ k: el.dataset.k, t }));
+  }
+  function seerSay(el, skip) {
+    const box = el.querySelector('.bz-say'); if (!box) return;
+    if (!el._L || !el._L.length) { el._L = seerLines(el); el._i = 0; }
+    clearTimeout(el._t); clearInterval(el._ty);
+    const L = el._L, it = L[el._i++ % L.length], txt = it.t;
+    if (el.classList.contains('lp-duo')) { el.querySelectorAll('.xs-seer').forEach(sv => sv.classList.toggle('xs-talk', sv.classList.contains('xs-' + it.k))); box.dataset.who = SEER_NAME[it.k]; }
+    box.classList.remove('bz-say-out'); box.textContent = ''; let n = 0;
+    el._ty = setInterval(() => { n += 1; box.textContent = txt.slice(0, n); if (n >= txt.length) { clearInterval(el._ty); el._t = setTimeout(() => { box.classList.add('bz-say-out'); el._t = setTimeout(() => seerSay(el), 420); }, 2600 + txt.length * 70); } }, skip ? 18 : 52);
+  }
+  function seerTick() {
+    if (document.hidden) return; const now = Date.now();
+    document.querySelectorAll('.xs-seer').forEach(sv => {
+      if (!sv._nb) sv._nb = now + 800 + Math.random() * 3000;
+      if (now > sv._nb) { sv.classList.add('xs-blink'); setTimeout(() => sv.classList.remove('xs-blink'), 120); if (Math.random() < .22) setTimeout(() => { sv.classList.add('xs-blink'); setTimeout(() => sv.classList.remove('xs-blink'), 110); }, 260); sv._nb = now + 2200 + Math.random() * 4200; }
+      if (!sv._ng || now > sv._ng) { const dx = (Math.random() * 2 - 1) * .9, dy = (Math.random() * 2 - 1) * .4; sv.querySelectorAll('.xs-iris').forEach(i => i.style.transform = `translate(${dx}px,${dy}px)`); sv._ng = now + 1600 + Math.random() * 3600; }
+    });
+    document.querySelectorAll('.bz-seer, .lp-duo').forEach(el => { if (!el._on && el.querySelector('.bz-say')) { el._on = 1; setTimeout(() => seerSay(el), 350); } });
+  }
+  try { setInterval(seerTick, 200); } catch (e) { }
+  const hero = (small, s, lv, title, lines) => `<div class="bz-card bz-hero bz-hero2 ${s >= 75 ? 'bz-lucky' : ''}"><div class="bz-hl">${gauge(s, lv)}<div class="bz-hs">${small}</div></div><div class="bz-hr">${seer(s)}${title}${vibe(s, small)}${lines.join('')}</div></div>`;
   const LANGS = [['zh-CN', '中文'], ['en', 'English'], ['ms', 'Melayu'], ['ta', 'தமிழ்'], ['ja', '日本語'], ['ko', '한국어'], ['zh-TW', '繁體']];
   const curLang = () => { const m = document.cookie.match(/googtrans=\/[^/]+\/([^;]+)/); return m ? decodeURIComponent(m[1]) : 'zh-CN'; };
   const langSel = () => `<label class="bz-lang notranslate" translate="no">🌐<select id="bz-lang" aria-label="选择语言 Language">${LANGS.map(([c, n]) => `<option value="${c}" ${curLang() === c ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
@@ -3501,7 +3603,7 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
     requestAnimationFrame(() => cand.forEach(e => { if (!e.closest('[hidden]') && e.offsetParent && e.scrollHeight <= e.clientHeight + 2) e.classList.remove('bz-cl', 'bz-cl1'); }));
   }
   document.addEventListener('click', e => {
-    const bd = e.target.closest('.bz-buddy'); if (bd) { bd.classList.remove('bz-hop'); void bd.offsetWidth; bd.classList.add('bz-hop'); return; }
+    const bd = e.target.closest('.bz-seer-av, .lp-duo .xs-seer'); if (bd) { const el = bd.closest('.bz-seer, .lp-duo'); if (el) seerSay(el, 1); e.preventDefault(); return; }
     const d = e.target.closest('.bz-rvdl');
     if (d) { const dl = d.previousElementSibling, h = dl && dl.querySelectorAll('.bz-hid'); if (h) h.forEach(x => x.classList.remove('bz-hid')); d.remove(); calm(document.getElementById('bz-view')); e.preventDefault(); return; }
     const r = e.target.closest('.bz-reveal');
@@ -4479,7 +4581,7 @@ if (typeof module !== 'undefined') module.exports = ZEN_F;
         <h1>先照见自己，<br><span class="lp-grad">再看懂天地</span></h1>
         <p>输入生日，玄镜帮你排出四柱八字，从本命格局到每日运势，用《三命通会》《麻衣神相》等古籍智慧，化成看得懂、用得上的建议。</p>
         <div class="lp-acts"><button type="button" class="lp-pri" data-act="lpgo:">开始排盘 →</button><button type="button" class="lp-sec" data-act="lpgo:chart">看看能做什么</button></div>
-        <div class="lp-stats"><span><i></i>完全免费</span><span><b>${LPF.length}</b> 种分析</span><span>资料只存在你的手机</span></div><div class="lp-duo" aria-hidden="true"><span class="lp-moon"></span>${XJ_DUO('m', 124, 'xj-m')}${XJ_DUO('f', 124, 'xj-f')}<span class="lp-say">✦ 仙君 · 仙子 · 陪你照见自己 ✦</span></div></section>
+        <div class="lp-stats"><span><i></i>完全免费</span><span><b>${LPF.length}</b> 种分析</span><span>资料只存在你的手机</span></div><div class="lp-duo"><span class="lp-moon"></span>${XJ_SEER('m', 128)}<div class="lp-sayw"><span class="bz-say" aria-live="polite"></span></div>${XJ_SEER('f', 128)}</div></section>
       <section class="lp-sec2"><div class="lp-top"><div><h2>探索玄镜 <span>✦</span></h2><p>从今天的运势到一生的格局，点一个开始。</p></div>
         <label class="lp-search">⌕ <input id="lp-q" placeholder="搜索，例如：财运、配偶、生肖" value="${esc(q)}"></label></div>
         <div class="lp-chips">${cats.map(x => `<button type="button" class="${x === c ? 'on' : ''}" data-act="lpcat:${x}">${x === '全部' ? '全部功能' : x}</button>`).join('')}</div>
