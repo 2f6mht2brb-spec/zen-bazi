@@ -3339,12 +3339,12 @@ ${F ? `<path d="M${o} 52.2 l${1.6 * s} -1.7 M${x + 4.2 * s} 51 l${1.1 * s} -1.9 
     const best = R.slice().sort((x, y) => y.sc - x.sc)[0];
     const stars = v => '★'.repeat(Math.max(1, Math.round(v / 20))) + '☆'.repeat(5 - Math.max(1, Math.round(v / 20)));
     const how = f => `<ol class="bz-4how">${f.steps.map(([t, w, n]) => `<li><b>${n}</b><span>${t}</span><small>${w}</small></li>`).join('')}</ol>`;
-    const tk = R.map(r => `<details class="bz-tk bz-tkd${r === best ? ' bz-tkbest' : ''}" style="--tk:${r.c}"><summary><span class="bz-tk-k">${r.k}</span>${r === best ? '<span class="bz-tk-top">今日首选</span>' : ''}<span class="bz-tk-q">🧧</span><span class="bz-tk-h">${r.cn}店 · ${gzc(r.el)}</span><span class="bz-tk-st">${stars(r.sc)}</span></summary><div class="bz-tk-r"><b>${r.f.a}</b><small>生成互换 ${r.f.b}</small>${how(r.f)}</div></details>`).join('');
+    const tk = R.map(r => `<details class="bz-tk bz-tkd" style="--tk:${r.c}"><summary><span class="bz-tk-k">${r.k}</span><span class="bz-tk-q">🧧</span><span class="bz-tk-h">${r.cn}店 · ${gzc(r.el)}</span></summary><div class="bz-tk-r"><b>${r.f.a}</b><small>生成互换 ${r.f.b}</small>${how(r.f)}</div></details>`).join('');
     const J = [fourD(ch, gz, ch.yong, ji + 1), fourD(ch, gz, E.elOf(ch.dm), ji + 2)];
     const jpk = `<details class="bz-tk bz-tkd bz-jp" style="--tk:#b46cff"><summary><span class="bz-tk-k">Jackpot 4D</span><span class="bz-tk-q">🧧</span><span class="bz-tk-h">用神字 + 本命字</span></summary><div class="bz-tk-r"><div class="bz-jp2">${J.map(f => `<b>${f.a}</b>`).join('<span>+</span>')}</div><small>左：以用神${gzc(ch.yong)}起字；右：以日主${gzc(ch.dm)}本气起字。Jackpot 4D 需同时选两个号码</small></div></details>`;
     const shopLine = R.map(r => `${r.k}（${r.cn}·${r.el}）对你是${{ 用: '用神', 喜: '喜神', 平: '平', 忌: '忌神' }[r.f.lab]}`).join('，');
     return card('d-lucky', '幸运 4D 万字 · Jackpot', `<p class="bz-tkguide">今日 ${gzc(gz)} · 六十甲子第 ${ji + 1} 位 · 纳音「${ny}」。三家店颜色不同、五行不同，所以字也不同。</p><div class="bz-tks">${tk}</div>${jpk}
-      <p class="bz-tip">${shopLine}。今日最合你的是 <b>${best.k} ${best.cn}店</b>。${draw ? '今天是常规开彩日（周三、六、日）。' : '今天不是常规开彩日（常规为周三、六、日），可留到下个开彩日。'}<br><small>起字法：天干按河图取数（阳取生数、阴取成数），地支看与店色五行的生克，第三位看店色与你用神的生克，第四位看当日与你日柱的合化或纳音。同一个甲子日字相同，每 60 天一轮。</small></p>
+      <p class="bz-tip">${draw ? '今天是常规开彩日（周三、六、日）。' : '今天不是常规开彩日（常规为周三、六、日），可留到下个开彩日。'}<br><small>起字法：天干按河图取数（阳取生数、阴取成数），地支看与店色五行的生克，第三位看店色与你用神的生克，第四位看当日与你日柱的合化或纳音。同一个甲子日字相同，每 60 天一轮。</small></p>
       <details class="bz-four"><summary>数学上的真相（建议一读）</summary>
         <ul class="bz-mlist"><li>每期开奖都是独立、随机的：任何一个 4D 号码中头奖的几率都是 <b>1/10,000</b>。</li>
         <li>“热门号”“冷门号”只是过去的巧合，对下一期<b>没有预测力</b>。</li>
