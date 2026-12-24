@@ -638,6 +638,14 @@ button,.bz-chip,[data-act]{transition:transform .12s ease,filter .12s ease}butto
 .lp-sayw{position:relative;align-self:center;z-index:2;padding:10px 12px;border-radius:14px;background:rgba(20,12,38,.72);border:1px solid rgba(232,196,106,.35);backdrop-filter:blur(4px);box-shadow:0 6px 24px rgba(0,0,0,.35);min-height:74px}
 .lp-sayw .bz-say{display:block;font-size:13px}
 .lp-sayw .bz-say::before{content:attr(data-who) "：";display:block;font-family:inherit;font-size:11px;letter-spacing:.2em;color:#e8c46a;margin-bottom:2px}
+
+.bz-tk .bz-tk-st{display:block;font-size:10px;letter-spacing:1px;color:var(--tk);opacity:.9;margin-top:2px}
+.bz-tk .bz-tk-top{position:absolute;top:-9px;right:-6px;font-size:10px;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#fff1b8,#d9a93e);color:#3a2200;font-weight:700;box-shadow:0 0 10px rgba(245,215,122,.6);z-index:2}
+.bz-tkbest{box-shadow:0 0 0 1.5px var(--tk),0 0 22px color-mix(in srgb,var(--tk) 45%,transparent)!important;position:relative}
+.bz-4how{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:3px;text-align:left}
+.bz-4how li{display:grid;grid-template-columns:18px 1fr;column-gap:6px;font-size:10.5px;line-height:1.3;opacity:.92}
+.bz-4how li b{grid-row:span 2;font-size:15px;color:var(--tk);text-align:center;align-self:center}
+.bz-4how li small{opacity:.7;font-size:10px}
 </style>
 </head>
 <body>
@@ -3287,22 +3295,62 @@ ${F ? `<path d="M${o} 52.2 l${1.6 * s} -1.7 M${x + 4.2 * s} 51 l${1.1 * s} -1.9 
         <dt>对你</dt><dd class="bz-small">本卦${g.ua}；变卦${bg.ua}。你的本命卦是${S.ch.kua}卦（${GUA.tri[S.ch.kua].el}），看作“体”：用卦生体或比和为吉，体克用为得财，体生用为泄气，用克体为压力。</dd></dl>
         <p class="bz-small">${how} 动爻按当期干支数起（梅花易数法）：本卦是现在的状态，动爻是转变的关键，变卦是事情的走向。</p>
       </details>`, 'bz-guacard'); }
+  const NAYIN = '海中金炉中火大林木路旁土剑锋金山头火涧下水城头土白蜡金杨柳木泉中水屋上土霹雳火松柏木长流水沙中金山下火平地木壁上土金箔金覆灯火天河水大驿土钗钏金桑柘木大溪水沙中土天上火石榴木大海水';
+  const jzIdx = gz => { for (let i = 0; i < 60; i++) if (E.G[i % 10] === gz[0] && E.Z[i % 12] === gz[1]) return i; return 0; };
+  const nayin = gz => NAYIN.substr((jzIdx(gz) >> 1) * 3, 3);
+  const HN = { 木: [3, 8], 火: [2, 7], 土: [5, 0], 金: [4, 9], 水: [1, 6] };
+  const GHUA = { 甲己: '土', 乙庚: '金', 丙辛: '水', 丁壬: '木', 戊癸: '火' }, ZHUA = { 子丑: '土', 寅亥: '木', 卯戌: '火', 辰酉: '金', 巳申: '水', 午未: '火' };
+  const pairHua = (T, a, b) => T[a + b] || T[b + a];
+  const SHOP4 = [['M', '#f5c542', '土', '黄'], ['K', '#4f8cff', '水', '蓝'], ['T', '#ff5a5a', '火', '红']];
+  // 按当日甲子 × 个人八字 × 店家颜色五行，起四位字
+  function fourD(ch, gz, opEl, start) {
+    const st = gz[0], br = gz[1], sEl = E.elOf(st), bEl = E.elOf(br), sY = E.G.indexOf(st) % 2 === 0, bY = E.Z.indexOf(br) % 2 === 0, Y = ch.yong, lab = ch.label(opEl);
+    const steps = [];
+    steps.push([`天干${st}`, `${sY ? '阳' : '阴'}${sEl}`, HN[sEl][sY ? 0 : 1]]);
+    { const x = opEl, y = bEl, m = x === y ? y : E.GEN[x] === y ? y : E.GEN[y] === x ? x : E.CTL[x] === y ? E.GEN[x] : E.GEN[y];
+      const w = x === y ? '同气' : E.GEN[x] === y ? `${x}生${y}` : E.GEN[y] === x ? `${y}生${x}` : `${E.CTL[x] === y ? x + '克' + y : y + '克' + x}，取${m}通关`;
+      steps.push([`${br} × ${opEl}`, w, HN[m][bY ? 0 : 1]]); }
+    let e3, why3;
+    if (lab === '用' || lab === '喜') { e3 = opEl; why3 = `${opEl}是你的${lab}神`; }
+    else if (E.CTL[opEl] === Y) { e3 = E.GEN[opEl]; why3 = `${opEl}克用神，取${e3}通关`; }
+    else if (E.GEN[Y] === opEl) { e3 = Y; why3 = `${opEl}泄用神，回补${Y}`; }
+    else { e3 = Y; why3 = `取你的用神${Y}`; }
+    steps.push([`${opEl}店 × 用神`, why3, HN[e3][sY ? 1 : 0]]);
+    const dz = ch.P.d[1], gh = pairHua(GHUA, st, ch.dm), zh = pairHua(ZHUA, br, dz), ny = nayin(gz), nyEl = ny[2];
+    let e4, why4;
+    if (gh) { e4 = gh; why4 = `${st}${ch.dm}合化${gh}`; }
+    else if (zh) { e4 = zh; why4 = `${br}${dz}六合化${zh}`; }
+    else if (E.chong(br, dz)) { e4 = Y; why4 = `冲你日支，以用神${Y}化解`; }
+    else { e4 = nyEl; why4 = `纳音${ny}`; }
+    steps.push(['日柱', why4, HN[e4][bY ? 1 : 0]]);
+    const k = start % 4, ord = steps.slice(k).concat(steps.slice(0, k)), a = ord.map(x => x[2]).join('');
+    const flip = n => { for (const e in HN) { const [x, y] = HN[e]; if (n === x) return y; if (n === y) return x; } return n; };
+    const b = a.split('').map((c, i) => i % 2 ? c : String(flip(+c))).join('');
+    return { a, b, steps: ord, lab };
+  }
+  function shopScore(ch, d, opEl) {
+    const W = { 用: 22, 喜: 12, 平: 0, 忌: -16 }, de = E.elOf(d.p.d[0]);
+    let v = 50 + (W[ch.label(opEl)] || 0) + (E.GEN[de] === opEl ? 7 : de === opEl ? 4 : E.CTL[de] === opEl ? -7 : 0) + (d.s[3] - 50) * .4;
+    return Math.max(5, Math.min(98, Math.round(v)));
+  }
   function luckyCard4D(ch, d) {
-    const OPS = [['M', '#f5c542'], ['K', '#4f8cff'], ['T', '#ff5a5a']];
-    const wd = new Date(d.date + 'T00:00:00').getDay(), draw = [0, 3, 6].includes(wd);
-    const used = new Set(); const uniq = s => { let t = s, i = 0; while (used.has(t) && i < 4) { t = t.slice(1) + t[0]; i++; } used.add(t); return t; };
-    const tk = OPS.map(([k, c]) => { const l0 = A.lucky(ch, k + d.date, d.p.d), l = { a: uniq(l0.a), b: uniq(l0.b) }; return `<details class="bz-tk bz-tkd" style="--tk:${c}"><summary><span class="bz-tk-k">${k}</span><span class="bz-tk-q">🧧</span><span class="bz-tk-h">点我求字</span></summary><div class="bz-tk-r"><b>${l.a}</b><small>备选 ${l.b}</small></div></details>`; }).join('');
-    const l0 = A.lucky(ch, 'M' + d.date, d.p.d);
-    const jp = ['J1', 'J2'].map(k => uniq(A.lucky(ch, k + d.date, d.p.d).a));
-    const jpk = `<details class="bz-tk bz-tkd bz-jp" style="--tk:#b46cff"><summary><span class="bz-tk-k">Jackpot 4D</span><span class="bz-tk-q">🧧</span><span class="bz-tk-h">点我求 Jackpot 字</span></summary><div class="bz-tk-r"><div class="bz-jp2">${jp.map(n => `<b>${n}</b>`).join('<span>+</span>')}</div><small>Jackpot 4D 需同时选两个号码</small></div></details>`;
-    return card('d-lucky', '幸运 4D 万字 · Jackpot', `<p class="bz-tkguide">先静下心，默念你的心愿，再点开你想求的那一张。</p><div class="bz-tks">${tk}</div>${jpk}
-      <p class="bz-tip">${draw ? '今天是开彩日（周三、六、日为常规开彩日，特别开彩以官方公布为准）。' : '今天不是常规开彩日（常规为周三、六、日）。'}${l0.note}</p>
+    const wd = new Date(d.date + 'T00:00:00').getDay(), draw = [0, 3, 6].includes(wd), gz = d.p.d, ji = jzIdx(gz), ny = nayin(gz);
+    const R = SHOP4.map(([k, c, el, cn], i) => ({ k, c, el, cn, f: fourD(ch, gz, el, i + ji), sc: shopScore(ch, d, el) }));
+    const best = R.slice().sort((x, y) => y.sc - x.sc)[0];
+    const stars = v => '★'.repeat(Math.max(1, Math.round(v / 20))) + '☆'.repeat(5 - Math.max(1, Math.round(v / 20)));
+    const how = f => `<ol class="bz-4how">${f.steps.map(([t, w, n]) => `<li><b>${n}</b><span>${t}</span><small>${w}</small></li>`).join('')}</ol>`;
+    const tk = R.map(r => `<details class="bz-tk bz-tkd${r === best ? ' bz-tkbest' : ''}" style="--tk:${r.c}"><summary><span class="bz-tk-k">${r.k}</span>${r === best ? '<span class="bz-tk-top">今日首选</span>' : ''}<span class="bz-tk-q">🧧</span><span class="bz-tk-h">${r.cn}店 · ${gzc(r.el)}</span><span class="bz-tk-st">${stars(r.sc)}</span></summary><div class="bz-tk-r"><b>${r.f.a}</b><small>生成互换 ${r.f.b}</small>${how(r.f)}</div></details>`).join('');
+    const J = [fourD(ch, gz, ch.yong, ji + 1), fourD(ch, gz, E.elOf(ch.dm), ji + 2)];
+    const jpk = `<details class="bz-tk bz-tkd bz-jp" style="--tk:#b46cff"><summary><span class="bz-tk-k">Jackpot 4D</span><span class="bz-tk-q">🧧</span><span class="bz-tk-h">用神字 + 本命字</span></summary><div class="bz-tk-r"><div class="bz-jp2">${J.map(f => `<b>${f.a}</b>`).join('<span>+</span>')}</div><small>左：以用神${gzc(ch.yong)}起字；右：以日主${gzc(ch.dm)}本气起字。Jackpot 4D 需同时选两个号码</small></div></details>`;
+    const shopLine = R.map(r => `${r.k}（${r.cn}·${r.el}）对你是${{ 用: '用神', 喜: '喜神', 平: '平', 忌: '忌神' }[r.f.lab]}`).join('，');
+    return card('d-lucky', '幸运 4D 万字 · Jackpot', `<p class="bz-tkguide">今日 ${gzc(gz)} · 六十甲子第 ${ji + 1} 位 · 纳音「${ny}」。三家店颜色不同、五行不同，所以字也不同。</p><div class="bz-tks">${tk}</div>${jpk}
+      <p class="bz-tip">${shopLine}。今日最合你的是 <b>${best.k} ${best.cn}店</b>。${draw ? '今天是常规开彩日（周三、六、日）。' : '今天不是常规开彩日（常规为周三、六、日），可留到下个开彩日。'}<br><small>起字法：天干按河图取数（阳取生数、阴取成数），地支看与店色五行的生克，第三位看店色与你用神的生克，第四位看当日与你日柱的合化或纳音。同一个甲子日字相同，每 60 天一轮。</small></p>
       <details class="bz-four"><summary>数学上的真相（建议一读）</summary>
-        <ul class="bz-mlist"><li>每期开奖都是独立、随机的：任何一个 4D 号码中头奖的几率都是 <b>1/10,000</b>，不管它过去开过几次。</li>
-        <li>所谓“热门号”“冷门号”只是过去的巧合，对下一期<b>没有预测力</b>；以为“很久没开就快开了”是常见的“赌徒谬误”。</li>
-        <li>以 Big 玩法为例，每期约有 23 个中奖号码，中任何奖的几率约 <b>0.23%</b>；按常见奖金表计算，每投注 RM1 长期平均只拿回约 <b>RM0.64</b>。</li>
-        <li>Jackpot 4D 要两个号码同时中奖，几率比单个 4D 号码低得多。</li><li>所以这里的号码是按你的八字喜用神取的“心意号码”，不是预测；各家用不同的号码，只是让你有得选。</li></ul></details>
-      <p class="bz-warn">⚠️ 只限 18 岁以上的非穆斯林。根据伊斯兰教义及马来西亚相关规定，穆斯林不可参与任何形式的博彩。小额娱乐，量力而为。</p>`, 'bz-lucky');
+        <ul class="bz-mlist"><li>每期开奖都是独立、随机的：任何一个 4D 号码中头奖的几率都是 <b>1/10,000</b>。</li>
+        <li>“热门号”“冷门号”只是过去的巧合，对下一期<b>没有预测力</b>。</li>
+        <li>以 Big 玩法为例，每投注 RM1 长期平均只拿回约 <b>RM0.64</b>。</li>
+        <li>这里的字是按八字五行起的“心意号码”，让你有方向、有仪式感，不会提高中奖几率。</li></ul></details>
+      <p class="bz-warn">⚠️ 只限 18 岁以上的非穆斯林。穆斯林不可参与任何形式的博彩。小额娱乐，量力而为。</p>`, 'bz-lucky');
   }
   function luckyCard(id, title, l) { return card(id, title, `<div class="bz-nums"><div class="bz-num4"><span class="bz-num4-label">用神组</span><b>${l.a}</b></div><div class="bz-num4"><span class="bz-num4-label">相生组</span><b>${l.b}</b></div></div><p class="bz-tip">${l.note}</p><p class="bz-muted">开奖完全随机，这些号码只是按五行喜用取的幸运数字，不会提高中奖几率。小额娱乐，量力而为。</p>`, 'bz-lucky'); }
   const PAL = { y: ['年柱', '祖上、长辈、外部环境'], m: ['月柱', '工作、事业环境、父母兄弟'], d: ['日柱', '你自己与配偶（夫妻宫）'], h: ['时柱', '子女、下属、晚年与计划'] };
@@ -4331,7 +4379,7 @@ ${F ? `<path d="M${o} 52.2 l${1.6 * s} -1.7 M${x + 4.2 * s} 51 l${1.1 * s} -1.9 
   }
   function vLotto() {
     const ch = S.ch, d = S.B.day(S.date);
-    return hero('当日偏财', d.s[3], A.level(d.s[3]), `<h2>万字 · ${A.md(d.date)} 周${d.wd} ${gzc(d.p.d)}日</h2>`, [`<p>今日天干 ${gzc(d.p.d[0])} 对你是「${E.tenGod(ch.dm, d.p.d[0])}」，偏财气场${d.s[3] >= 60 ? '较旺' : d.s[3] >= 45 ? '平稳' : '偏弱，小玩即可'}。${KB(d.p.d, { kind: 'day' })}</p>`, '<p class="bz-muted">号码只是心意，不是预测。</p>'])
+    return hero('当日偏财', d.s[3], A.level(d.s[3]), `<h2>万字 · ${A.md(d.date)} 周${d.wd} ${gzc(d.p.d)}日</h2>`, [`<p>今日 ${gzc(d.p.d)} 日，六十甲子第 ${jzIdx(d.p.d) + 1} 位，纳音「${nayin(d.p.d)}」。天干 ${gzc(d.p.d[0])} 对你是「${E.tenGod(ch.dm, d.p.d[0])}」，偏财气场${d.s[3] >= 60 ? '较旺' : d.s[3] >= 45 ? '平稳' : '偏弱，小玩即可'}。${KB(d.p.d, { kind: 'day' })}</p>`, '<p class="bz-muted">号码只是心意，不是预测。</p>'])
       + luckyCard4D(ch, d);
   }
   function vStock() {
